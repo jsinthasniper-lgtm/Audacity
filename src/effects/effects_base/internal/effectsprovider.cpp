@@ -318,10 +318,14 @@ void EffectsProvider::doSave(EffectFilter removeFromConfig)
 
     const auto filePath = audioPluginsConfiguration()->knownAudioPluginsFilePath();
     if (fileSystem()->exists(filePath)) {
-        // Remove the file and reload the register.
+        // Remove the cache so the register starts clean.
         fileSystem()->remove(filePath);
-        knownPluginsRegister()->load();
     }
+    // Always (re)load: on first launch the cache may not exist yet, but the
+    // register still needs to be in the loaded state for registerPlugins
+    // (it asserts m_loaded). load() handles the no-file case by initializing
+    // an empty register.
+    knownPluginsRegister()->load();
 
     knownPluginsRegister()->registerPlugins(newPlugins);
 }
