@@ -11,7 +11,7 @@
 #include "spectrogram/spectrogramtypes.h"
 
 au::effects::NyquistEffectsRepository::NyquistEffectsRepository()
-    : m_loader{m_module, muse::audio::AudioResourceType::NyquistPlugin}
+    : m_loader{m_module, EffectFamily::Nyquist}
 {
 }
 
@@ -48,15 +48,13 @@ void au::effects::NyquistEffectsRepository::init()
 au::effects::EffectMetaList au::effects::NyquistEffectsRepository::effectMetaList() const
 {
     using namespace muse::audioplugins;
-    using namespace muse::audio;
 
     EffectMetaList effects;
 
     const std::vector<AudioPluginInfo> allEffects = knownPlugins()->pluginInfoList();
 
-    const std::string& nyquistTypeName = resourceTypeName(muse::audio::AudioResourceType::NyquistPlugin);
     for (const AudioPluginInfo& info : allEffects) {
-        if (info.meta.type != nyquistTypeName) {
+        if (!isResourceType(info.meta, EffectFamily::Nyquist)) {
             continue;
         }
 

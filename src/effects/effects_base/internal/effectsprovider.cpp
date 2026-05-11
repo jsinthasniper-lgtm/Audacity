@@ -143,7 +143,8 @@ EffectsProvider::NewPluginsRegistered EffectsProvider::doScanPlugins(
         const auto& reader = pathToMetaReader.at(*it);
         const auto metaType = reader->metaType();
 
-        const bool isAudacityPlugin = metaType == "NyquistPlugin" || metaType == "NativeEffect";
+        const EffectFamily family = fromWireString(metaType);
+        const bool isAudacityPlugin = family == EffectFamily::Nyquist || family == EffectFamily::Builtin;
         if (isAudacityPlugin) {
             audacityPluginPaths.push_back(*it);
             it = thirdPartyPluginPaths.erase(it);

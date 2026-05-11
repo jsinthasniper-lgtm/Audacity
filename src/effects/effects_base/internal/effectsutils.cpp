@@ -206,13 +206,13 @@ EffectType utils::effectTypeFromString(const muse::String& type)
     return EffectType::Unknown;
 }
 
-muse::audio::AudioResourceMeta utils::auToMuseEffectMeta(const EffectMeta& meta)
+muse::audioplugins::AudioResourceMeta utils::auToMuseEffectMeta(const EffectMeta& meta)
 {
-    muse::audio::AudioResourceMeta museMeta;
+    muse::audioplugins::AudioResourceMeta museMeta;
     // Use the AU3 plugin ID (same as Audio Unit does)
     // This is necessary for looking up the plugin in PluginManager later
     museMeta.id = meta.id.toStdString();
-    museMeta.type = toMuseAudioResourceType(meta.family);
+    museMeta.type = toWireString(meta.family);
     museMeta.vendor = meta.vendor.toStdString();
 
     // Add attributes using the map interface
@@ -244,7 +244,7 @@ bool value<bool>(const muse::String& str)
 }
 
 template<typename T = muse::String>
-T attributeValue(const muse::audio::AudioResourceMeta& meta, const muse::String& key, bool enabled)
+T attributeValue(const muse::audioplugins::AudioResourceMeta& meta, const muse::String& key, bool enabled)
 {
     const auto valStr = meta.attributeVal(key);
     IF_ASSERT_FAILED(!enabled || !valStr.empty()) {
@@ -254,12 +254,12 @@ T attributeValue(const muse::audio::AudioResourceMeta& meta, const muse::String&
 }
 }
 
-EffectMeta utils::museToAuEffectMeta(const muse::io::path_t& path, const muse::audio::AudioResourceMeta& meta, bool enabled)
+EffectMeta utils::museToAuEffectMeta(const muse::io::path_t& path, const muse::audioplugins::AudioResourceMeta& meta, bool enabled)
 {
     EffectMeta effectMeta;
     effectMeta.path = path;
     effectMeta.id = muse::String::fromStdString(meta.id);
-    effectMeta.family = fromMuseAudioResourceType(meta.type);
+    effectMeta.family = fromWireString(meta.type);
     effectMeta.vendor = muse::String::fromStdString(meta.vendor);
     effectMeta.type = utils::effectTypeFromString(attributeValue(meta, EFFECT_TYPE_ATTRIBUTE, enabled));
     effectMeta.title = attributeValue(meta, EFFECT_TITLE_ATTRIBUTE, enabled);

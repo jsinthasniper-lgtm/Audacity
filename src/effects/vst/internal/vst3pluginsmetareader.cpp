@@ -4,6 +4,8 @@
 
 #include "vst3pluginsmetareader.h"
 
+#include "framework/vst/vstpluginattrs.h"
+
 using namespace au::effects;
 using namespace muse;
 
@@ -19,5 +21,5 @@ bool Vst3PluginsMetaReader::canReadMeta(const io::path_t& pluginPath) const
 
 audioplugins::AudioResourceType Vst3PluginsMetaReader::metaType() const
 {
-    return "VstPlugin";
+    return std::string(muse::vst::AUDIO_RESOURCE_TYPE_NAME);
 }

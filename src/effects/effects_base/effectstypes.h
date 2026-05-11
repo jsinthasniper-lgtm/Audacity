@@ -7,9 +7,19 @@
 #include <cmath>
 #include <vector>
 
+#include <string>
+
 #include "framework/global/types/string.h"
 #include "framework/global/types/ratio.h"
 #include "framework/actions/actiontypes.h"
+
+#include "framework/audio/common/audiotypes.h"
+#include "framework/audioplugins/audiopluginstypes.h"
+#include "framework/vst/vstpluginattrs.h"
+
+#include "effects/audio_unit/internal/audiounittypes.h"
+#include "effects/lv2/internal/lv2types.h"
+#include "effects/nyquist/internal/nyquisttypes.h"
 
 class Effect;
 class EffectInstanceEx;
@@ -196,6 +206,59 @@ public:
 };
 
 using EffectFamily = EffectFamilies::EffectFamily;
+
+// Wire-format bridge between Audacity's typed EffectFamily and the
+// muse_framework wire string stored in AudioResourceMeta::type / the JSON
+// plugin cache. Each format's canonical wire string is owned by its
+// implementing module (muse::vst::AUDIO_RESOURCE_TYPE_NAME, etc.); this
+// bridge just routes between the typed enum and the string identifier.
+inline std::string toWireString(EffectFamily family)
+{
+    switch (family) {
+    case EffectFamily::VST3:      return std::string(muse::vst::AUDIO_RESOURCE_TYPE_NAME);
+#ifdef Q_OS_MACOS
+    case EffectFamily::AudioUnit: return std::string(audio_unit::AUDIO_RESOURCE_TYPE_NAME);
+#endif
+#ifdef Q_OS_LINUX
+    case EffectFamily::LV2:       return std::string(lv2::AUDIO_RESOURCE_TYPE_NAME);
+#endif
+    case EffectFamily::Nyquist:   return std::string(nyquist::AUDIO_RESOURCE_TYPE_NAME);
+    case EffectFamily::Builtin:   return std::string(muse::audio::NATIVE_EFFECT_TYPE_NAME);
+    case EffectFamily::Unknown:
+    case EffectFamily::_count:
+        break;
+    }
+    return {};
+}
+
+inline EffectFamily fromWireString(const std::string& s)
+{
+    if (s == muse::vst::AUDIO_RESOURCE_TYPE_NAME) {
+        return EffectFamily::VST3;
+    }
+#ifdef Q_OS_MACOS
+    if (s == audio_unit::AUDIO_RESOURCE_TYPE_NAME) {
+        return EffectFamily::AudioUnit;
+    }
+#endif
+#ifdef Q_OS_LINUX
+    if (s == lv2::AUDIO_RESOURCE_TYPE_NAME) {
+        return EffectFamily::LV2;
+    }
+#endif
+    if (s == nyquist::AUDIO_RESOURCE_TYPE_NAME) {
+        return EffectFamily::Nyquist;
+    }
+    if (s == muse::audio::NATIVE_EFFECT_TYPE_NAME) {
+        return EffectFamily::Builtin;
+    }
+    return EffectFamily::Unknown;
+}
+
+inline bool isResourceType(const muse::audioplugins::AudioResourceMeta& meta, EffectFamily family)
+{
+    return fromWireString(meta.type) == family;
+}
 
 enum class EffectCategory {
     Unspecified = -1,
