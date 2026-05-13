@@ -26,55 +26,13 @@ void AudioPluginsAppConfigModule::resolveImports()
         return;
     }
 
-    // v0 → v1: hasNativeEditorSupport moved from a top-level meta field
-    // into meta.attributes (string "true"/"false").
-    migrations->registerMigration(0, [](const muse::JsonArray& plugins) {
-        muse::JsonArray out;
-        for (size_t i = 0; i < plugins.size(); ++i) {
-            muse::JsonObject obj = plugins.at(i).toObject();
-            muse::JsonObject meta = obj.value("meta").toObject();
-            if (meta.contains("hasNativeEditorSupport")) {
-                muse::JsonObject attrs;
-                if (meta.contains("attributes")) {
-                    attrs = meta.value("attributes").toObject();
-                }
-                const bool b = meta.value("hasNativeEditorSupport").toBool();
-                attrs.set("hasNativeEditorSupport", b ? std::string("true") : std::string("false"));
-                meta.set("attributes", attrs);
-
-                // JsonObject has no remove(); rebuild without the legacy key.
-                muse::JsonObject metaWithoutLegacy;
-                for (const std::string& k : meta.keys()) {
-                    if (k == "hasNativeEditorSupport") {
-                        continue;
-                    }
-                    metaWithoutLegacy.set(k, meta.value(k));
-                }
-                obj.set("meta", metaWithoutLegacy);
-            }
-            out << obj;
-        }
-        return out;
-    });
-
-    // v1 → v2: replace the boolean `enabled` flag with a `state` string
-    // ("Validated" / "Error"). errorCode is preserved.
-    migrations->registerMigration(1, [](const muse::JsonArray& plugins) {
-        muse::JsonArray out;
-        for (size_t i = 0; i < plugins.size(); ++i) {
-            muse::JsonObject obj = plugins.at(i).toObject();
-            const bool enabled = obj.value("enabled").toBool();
-            obj.set("state", enabled ? std::string("Validated") : std::string("Error"));
-
-            muse::JsonObject rebuilt;
-            for (const std::string& k : obj.keys()) {
-                if (k == "enabled") {
-                    continue;
-                }
-                rebuilt.set(k, obj.value(k));
-            }
-            out << rebuilt;
-        }
-        return out;
+    // v2 -> v3 is MuseScore's hasNativeEditorSupport migration. Audacity
+    // participates in the shared version chain but has no work at this
+    // step — audacity files have never carried hasNativeEditorSupport
+    // since it's a MuseScore native-editor concept that doesn't apply
+    // here. Registering a no-op keeps the migration chain complete so
+    // load() can reach the framework's target version cleanly.
+    migrations->registerMigration(2, [](const muse::JsonArray& plugins) {
+        return plugins;
     });
 }
