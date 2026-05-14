@@ -187,8 +187,8 @@ void EffectsProvider::reloadEffects()
     const auto knownPlugins = knownPluginsRegister()->pluginInfoList();
     std::transform(knownPlugins.begin(), knownPlugins.end(), std::back_inserter(m_effects),
                    [](const muse::audioplugins::AudioPluginInfo& info) {
-        const bool usable = info.state == muse::audioplugins::AudioPluginState::Validated;
-        return utils::museToAuEffectMeta(info.path, info.meta, usable);
+        const bool isLoadable = info.state == muse::audioplugins::AudioPluginState::Validated;
+        return utils::museToAuEffectMeta(info.path, info.meta, isLoadable);
     });
 
     m_effectsChanged.notify();
