@@ -13,8 +13,6 @@
 #include "framework/draw/drawmodule.h"
 #include "framework/actions/actionsmodule.h"
 #include "framework/audioplugins/audiopluginsmodule.h"
-
-#include "audiopluginsappconfigmodule.h"
 #include "framework/interactive/interactivemodule.h"
 #include "framework/ui/uimodule.h"
 #include "framework/shortcuts/shortcutsmodule.h"
@@ -34,6 +32,7 @@
 
 #include "framework/multiwindows/multiwindowsmodule.h"
 
+#include "audiopluginsappconfigmodule.h"
 #include "appshell/appshellmodule.h"
 #include "context/contextmodule.h"
 #include "preferences/preferencesmodule.h"
