@@ -2,8 +2,7 @@
  * Audacity: A Digital Audio Editor
  */
 #include "builtineffectsmetareader.h"
-
-#include "framework/audio/common/audiotypes.h"
+#include "builtintypes.h"
 
 namespace au::effects {
 BuiltinEffectsMetaReader::BuiltinEffectsMetaReader()
@@ -13,7 +12,7 @@ BuiltinEffectsMetaReader::BuiltinEffectsMetaReader()
 
 muse::audioplugins::AudioResourceType BuiltinEffectsMetaReader::metaType() const
 {
-    return std::string(muse::audio::NATIVE_EFFECT_TYPE_NAME);
+    return std::string(au::effects::builtin::AUDIO_RESOURCE_TYPE_NAME);
 }
 
 bool BuiltinEffectsMetaReader::canReadMeta(const muse::io::path_t& pluginPath) const

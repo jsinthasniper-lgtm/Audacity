@@ -3,18 +3,17 @@
 */
 #include "effectsbridge.h"
 
-#include "framework/audio/common/audiotypes.h"
-#include "framework/vst/vstpluginattrs.h"
-
+#include "effects/vst/internal/vsttypes.h"
 #include "effects/audio_unit/internal/audiounittypes.h"
 #include "effects/lv2/internal/lv2types.h"
 #include "effects/nyquist/internal/nyquisttypes.h"
+#include "effects/builtin/internal/builtintypes.h"
 
 namespace au::effects {
 std::string toWireString(EffectFamily family)
 {
     switch (family) {
-    case EffectFamily::VST3:      return std::string(muse::vst::AUDIO_RESOURCE_TYPE_NAME);
+    case EffectFamily::VST3:      return std::string(vst::AUDIO_RESOURCE_TYPE_NAME);
 #ifdef Q_OS_MACOS
     case EffectFamily::AudioUnit: return std::string(audio_unit::AUDIO_RESOURCE_TYPE_NAME);
 #endif
@@ -22,7 +21,7 @@ std::string toWireString(EffectFamily family)
     case EffectFamily::LV2:       return std::string(lv2::AUDIO_RESOURCE_TYPE_NAME);
 #endif
     case EffectFamily::Nyquist:   return std::string(nyquist::AUDIO_RESOURCE_TYPE_NAME);
-    case EffectFamily::Builtin:   return std::string(muse::audio::NATIVE_EFFECT_TYPE_NAME);
+    case EffectFamily::Builtin:   return std::string(builtin::AUDIO_RESOURCE_TYPE_NAME);
     case EffectFamily::Unknown:
     case EffectFamily::_count:
         break;
@@ -32,7 +31,7 @@ std::string toWireString(EffectFamily family)
 
 EffectFamily fromWireString(const std::string& s)
 {
-    if (s == muse::vst::AUDIO_RESOURCE_TYPE_NAME) {
+    if (s == vst::AUDIO_RESOURCE_TYPE_NAME) {
         return EffectFamily::VST3;
     }
 #ifdef Q_OS_MACOS
@@ -48,7 +47,7 @@ EffectFamily fromWireString(const std::string& s)
     if (s == nyquist::AUDIO_RESOURCE_TYPE_NAME) {
         return EffectFamily::Nyquist;
     }
-    if (s == muse::audio::NATIVE_EFFECT_TYPE_NAME) {
+    if (s == builtin::AUDIO_RESOURCE_TYPE_NAME) {
         return EffectFamily::Builtin;
     }
     return EffectFamily::Unknown;
