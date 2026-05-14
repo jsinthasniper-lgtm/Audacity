@@ -3,6 +3,7 @@
 */
 #include "nyquisteffectsrepository.h"
 
+#include "effects/effects_base/internal/effectsbridge.h"
 #include "effects/effects_base/internal/effectsutils.h"
 #include "effects/effects_base/effectstypes.h"
 #include "au3wrap/internal/wxtypes_convert.h"

@@ -3,6 +3,7 @@
  */
 
 #include "effectsutils.h"
+#include "effectsbridge.h"
 #include "effectstypes.h"
 
 #include "au3-components/EffectInterface.h"

@@ -2,6 +2,7 @@
 * Audacity: A Digital Audio Editor
 */
 #include "effectsprovider.h"
+#include "effectsbridge.h"
 #include "effectsutils.h"
 
 #include "au3-basic-ui/BasicUI.h"

@@ -3,6 +3,7 @@
  */
 #include "au3effectloader.h"
 #include "au3-module-manager/PluginDescriptor.h"
+#include "effectsbridge.h"
 #include "effectsutils.h"
 #include "au3/au3effectsutils.h"
 
