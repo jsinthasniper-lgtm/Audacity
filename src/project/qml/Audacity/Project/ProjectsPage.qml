@@ -371,7 +371,7 @@ FocusScope {
         height: 100
         width: parent.width
 
-        color: ui.theme.backgroundSecondaryColor
+        color: ui.theme.backgroundTertiaryColor
 
         NavigationPanel {
             id: navBottomPanel
