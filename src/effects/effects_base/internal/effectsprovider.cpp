@@ -167,8 +167,12 @@ EffectsProvider::NewPluginsRegistered EffectsProvider::doScanPlugins(
         registerAudioPluginsScenario.registerPlugin(path);
     }
 
-    if (!thirdPartyPluginPaths.empty() && (doScanThirdPartyPlugins == nullptr || doScanThirdPartyPlugins())) {
-        registerAudioPluginsScenario.registerNewPlugins(thirdPartyPluginPaths);
+    if (!thirdPartyPluginPaths.empty()) {
+        // Skip ("validate later") still records the plugins as Discovered so
+        // scanPlugins() can re-offer them on the next launch. Validate runs
+        // the full out-of-process scan.
+        const bool validate = (doScanThirdPartyPlugins == nullptr || doScanThirdPartyPlugins());
+        registerAudioPluginsScenario.registerNewPlugins(thirdPartyPluginPaths, validate);
     }
 
     reloadEffects();
