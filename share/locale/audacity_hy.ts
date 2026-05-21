@@ -111,7 +111,7 @@
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="64"/>
         <source>&amp;About Audacity…</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">&amp;Աուդասիթիի մասին…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="117"/>
@@ -929,7 +929,7 @@
         <location filename="../../src/project/internal/projectuiactions.cpp" line="59"/>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="60"/>
         <source>Import…</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Ներմուծել…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="35"/>
@@ -954,12 +954,12 @@
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="77"/>
         <source>&amp;Export audio…</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Վերցնել աուդիոն</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="78"/>
         <source>Export audio…</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Վերցնել աուդիոն</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="244"/>
@@ -4041,7 +4041,7 @@ i18n-hint: n/a is an English abbreviation meaning "not applicable".</extracommen
     <message>
         <location filename="../../au3/libraries/au3-basic-ui/BasicUI.cpp" line="268"/>
         <source>Message</source>
-        <translation/>
+        <translation type="unfinished">Վերկտրում</translation>
     </message>
 </context>
 <context>
@@ -5551,7 +5551,7 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="211"/>
         <source>Path:</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Ճանապարհը</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="241"/>
@@ -5587,7 +5587,7 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="61"/>
         <source>Type:</source>
-        <translation/>
+        <translation type="unfinished">&amp;Զտման տեսակը՝</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="67"/>
@@ -5597,12 +5597,12 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="12"/>
         <source>Initial tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Նախնական տեմպի փոխում (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="13"/>
         <source>Final tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Վերջնական տեմպի փոխում (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="14"/>
@@ -6354,7 +6354,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="285"/>
         <source>No audio selected.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Շղթան ընտրված չէ</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="299"/>
@@ -7667,7 +7667,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="287"/>
         <source>Left</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Ձախ</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="288"/>
@@ -7678,7 +7678,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Աջ</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="290"/>
@@ -8161,7 +8161,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="62"/>
         <source>Stretch factor</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Ձգվող գործակից՝</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="87"/>
@@ -8482,12 +8482,12 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="45"/>
         <source>Initial tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Նախնական տեմպի փոխում (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="58"/>
         <source>Final tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Վերջնական տեմպի փոխում (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="72"/>
@@ -8757,7 +8757,7 @@ cycles per second.</extracomment>
     <message>
         <location filename="../../au3/libraries/au3-exceptions/AudacityException.h" line="98"/>
         <source>Message</source>
-        <translation/>
+        <translation type="unfinished">Վերկտրում</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-exceptions/InconsistencyException.cpp" line="29"/>
@@ -21806,19 +21806,19 @@ a region of audio to be able to use this feature.</extracomment>
         <source>Energy                  -- mean: %1  sd: (%2)
 </source>
         <extracomment>i18n-hint: %1.4f is replaced by a number.  sd stands for 'Standard Deviations'</extracomment>
-        <translation type="vanished">Էներգիա                  -- արժեք: %1.4f  sd: (%1.4f)
+        <translation type="vanished">Էներգիա                  -- արժեք: %1  sd: (%2)
 </translation>
     </message>
     <message>
         <source>Sign Changes        -- mean: %1  sd: (%2)
 </source>
-        <translation type="vanished">Նշանափոխություն                  -- արժեք: %1.4f  sd: (%1.4f)
+        <translation type="vanished">Նշանափոխություն                  -- արժեք: %1  sd: (%2)
 </translation>
     </message>
     <message>
         <source>Direction Changes  -- mean: %1  sd: (%2)
 </source>
-        <translation type="vanished">Վայրի փոխումներ                  -- արժեք: %1.4f  sd: (%1.4f)
+        <translation type="vanished">Վայրի փոխումներ                  -- արժեք: %1  sd: (%2)
 </translation>
     </message>
     <message>

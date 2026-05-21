@@ -5585,7 +5585,7 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="211"/>
         <source>Path:</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Yol</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="241"/>
@@ -5631,12 +5631,12 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="12"/>
         <source>Initial tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Başlangıç tempo değişimi (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="13"/>
         <source>Final tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Sonuç tempo değişimi (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="14"/>
@@ -6391,7 +6391,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="285"/>
         <source>No audio selected.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Herhangi bir ses seçilmemiş</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="299"/>
@@ -7705,7 +7705,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="287"/>
         <source>Left</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Sola</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="288"/>
@@ -7716,7 +7716,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Sağa</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="290"/>
@@ -8040,7 +8040,7 @@ name into another alphabet.</extracomment>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="360"/>
         <source>Error.~%\"~a\" cannot be written.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Hata.~%"~a" yazılamadı.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="361"/>
@@ -8529,12 +8529,12 @@ i18n-hint: This is the name of an effect preset</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="45"/>
         <source>Initial tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Başlangıç tempo değişimi (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="58"/>
         <source>Final tempo change</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished">Sonuç tempo değişimi (%)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="72"/>
@@ -22050,19 +22050,19 @@ a region of audio to be able to use this feature.</extracomment>
         <source>Energy                  -- mean: %1  sd: (%2)
 </source>
         <extracomment>i18n-hint: %1.4f is replaced by a number.  sd stands for 'Standard Deviations'</extracomment>
-        <translation type="vanished">Enerji                  -- ortalama: %1.4f  sd: (%1.4f)
+        <translation type="vanished">Enerji                  -- ortalama: %1  sd: (%2)
 </translation>
     </message>
     <message>
         <source>Sign Changes        -- mean: %1  sd: (%2)
 </source>
-        <translation type="vanished">İşaret değişimleri        -- ortalama: %1.4f  sd: (%1.4f)
+        <translation type="vanished">İşaret değişimleri        -- ortalama: %1  sd: (%2)
 </translation>
     </message>
     <message>
         <source>Direction Changes  -- mean: %1  sd: (%2)
 </source>
-        <translation type="vanished">Yön değişimleri  -- ortalama: %1.4f  sd: (%1.4f)
+        <translation type="vanished">Yön değişimleri  -- ortalama: %1  sd: (%2)
 </translation>
     </message>
     <message>
@@ -23440,7 +23440,7 @@ Bunun etkili olması için TÜM ayarları denetleyin.</translation>
     <message>
         <source>%1 ms</source>
         <extracomment>i18n-hint milliseconds</extracomment>
-        <translation type="vanished">%0.f ms</translation>
+        <translation type="vanished">%1 ms</translation>
     </message>
     <message>
         <source>I&amp;nput</source>
@@ -28468,7 +28468,7 @@ that manages devices</extracomment>
     </message>
     <message>
         <source> Peak %1 dB</source>
-        <translation type="vanished"> Tepe %2.f dB</translation>
+        <translation type="vanished"> Tepe %1 dB</translation>
     </message>
     <message>
         <source> Peak %1 </source>
@@ -29106,7 +29106,7 @@ second number counts the clips</extracomment>
     <message>
         <source>Trim by %1s</source>
         <extracomment>i18n-hint: This is about trimming a clip, a length in seconds like "2.4s" is shown</extracomment>
-        <translation type="vanished">%1s kırp</translation>
+        <translation type="vanished">%1 kırp</translation>
     </message>
     <message>
         <source>Adjust right trim by %1 seconds</source>
