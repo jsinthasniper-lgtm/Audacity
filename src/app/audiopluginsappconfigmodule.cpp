@@ -7,7 +7,7 @@
 
 #include "global/serialization/json.h"
 
-#include "audioplugins/iknownaudiopluginsmigrationregister.h"
+#include "framework/audioplugins/iknownaudiopluginsmigrationregister.h"
 
 using namespace au::app;
 using namespace muse::audioplugins;
