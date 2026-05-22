@@ -172,7 +172,10 @@ EffectsProvider::NewPluginsRegistered EffectsProvider::doScanPlugins(
         // scanPlugins() can re-offer them on the next launch. Validate runs
         // the full out-of-process scan.
         const bool validate = (doScanThirdPartyPlugins == nullptr || doScanThirdPartyPlugins());
-        registerAudioPluginsScenario.registerNewPlugins(thirdPartyPluginPaths, validate);
+        const muse::Ret ret = registerAudioPluginsScenario.registerNewPlugins(thirdPartyPluginPaths, validate);
+        if (!ret) {
+            LOGE() << "Failed to register new plugins: " << ret.toString();
+        }
     }
 
     reloadEffects();
