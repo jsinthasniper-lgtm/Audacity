@@ -16,7 +16,7 @@
 #if wxUSE_ACCESSIBILITY
 
 #include <wx/access.h> // to inherit
-#include <Internat.h> // for TranslatableString
+#include <Internat.h> // for ::TranslatableString
 
 class WX_WRAPPERS_API WindowAccessible : public wxAccessible
 {
@@ -30,7 +30,7 @@ public:
 class WX_WRAPPERS_API SliderAx final : public WindowAccessible
 {
 public:
-    SliderAx(wxWindow* window, const TranslatableString& fmt);
+    SliderAx(wxWindow* window, const ::TranslatableString& fmt);
 
     virtual ~SliderAx();
 
@@ -94,7 +94,7 @@ public:
 
 private:
     wxWindow* mParent;
-    TranslatableString mFmt;
+    ::TranslatableString mFmt;
 };
 
 #endif      // wxUSE_ACCESSIBILITY

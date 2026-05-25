@@ -78,7 +78,7 @@ CommandManager.  It holds the callback for one command.
 #define MAX_SUBMENU_LEN 1000
 #endif
 
-const TranslatableString CommandManager::COMMAND = XO("Command");
+const TranslatableString CommandManager::COMMAND = TranslatableString("menus", "Command");
 
 CommandManager::CommandListEntry::~CommandListEntry() = default;
 
@@ -456,7 +456,7 @@ auto CommandManager::Populator::NewIdentifier(const CommandID & nameIn,
 
    bool excludeFromMacros =
       (options.allowInMacros == 0) ||
-      ((options.allowInMacros == -1) && label.MSGID().GET().Contains("..."));
+      ((options.allowInMacros == -1) && au3::qtToWx(label.msgid()).Contains("..."));
 
    const wxString & accel = options.accel;
    bool bIsEffect = options.bIsEffect;
@@ -480,7 +480,7 @@ auto CommandManager::Populator::NewIdentifier(const CommandID & nameIn,
       TranslatableString labelPrefix;
       if (MenuNames().size() > 1)
          // submenus only, not main
-         labelPrefix = MenuNames().back().Stripped();
+         labelPrefix = MenuNames().back().stripped();
 
       // For key bindings for commands with a list, such as align,
       // the name in prefs is the category name plus the effect name.
@@ -522,7 +522,7 @@ auto CommandManager::Populator::NewIdentifier(const CommandID & nameIn,
       entry->key = NormalizedKeyString{ accel.BeforeFirst(wxT('\t')) };
       entry->defaultKey = entry->key;
       entry->labelPrefix = labelPrefix;
-      entry->labelTop = MenuNames()[0].Stripped();
+      entry->labelTop = MenuNames()[0].stripped();
       entry->finder = finder;
       entry->callback = callback;
       entry->isEffect = bIsEffect;
@@ -575,14 +575,14 @@ auto CommandManager::Populator::NewIdentifier(const CommandID & nameIn,
          wxLogDebug(wxT("Command '%s' defined by '%s' and '%s'"),
                     // using GET in a log message for devs' eyes only
                     entry->name.GET(),
-                    prev->label.Debug(),
-                    entry->label.Debug());
+                    prev->label.debugStr(),
+                    entry->label.debugStr());
          wxFAIL_MSG(wxString::Format(wxT("Command '%s' defined by '%s' and '%s'"),
                     // using GET in an assertion violation message for devs'
                     // eyes only
                     entry->name.GET(),
-                    prev->label.Debug(),
-                    entry->label.Debug()));
+                    prev->label.debugStr(),
+                    entry->label.debugStr()));
       }
    }
 #endif
@@ -781,8 +781,8 @@ TranslatableString CommandManager::DescribeCommandsAndShortcuts(
 
       // Note: not putting this and other short format strings in the
       // translation catalogs
-      auto piece = Verbatim( wxT("%s%s") )
-         .Format( mark, pair.Msgid().Stripped() );
+      auto piece = au3::untranslatable(wxT("%1%2"))
+         .Format( mark, pair.Msgid().stripped() );
 
       auto name = pair.Internal();
       if (!name.empty()) {
@@ -800,14 +800,14 @@ TranslatableString CommandManager::DescribeCommandsAndShortcuts(
 #endif
             // The mark makes correctly placed parentheses for RTL, even
             // in the case that the piece is untranslated.
-            piece = Verbatim( format ).Format( piece, mark, keyString );
+            piece = au3::untranslatable(format).arg(piece).arg(mark).arg(keyString);
          }
       }
 
       if (result.empty())
          result = piece;
       else
-         result = Verbatim( separatorFormat ).Format( result, piece );
+         result = au3::untranslatable(separatorFormat).arg(result).arg(piece);
    }
    return result;
 }
@@ -828,8 +828,8 @@ bool CommandManager::HandleCommandEntry(const CommandListEntry * entry,
 
    if (!alwaysEnabled && entry->flags.any()) {
 
-      const auto NiceName = entry->label.Stripped(
-         TranslatableString::Ellipses | TranslatableString::MenuCodes );
+      const auto NiceName = entry->label.stripped(
+         TranslatableString::StripEllipses | TranslatableString::StripMenuCodes );
       // NB: The call may have the side effect of changing flags.
       bool allowed = ReportIfActionNotAllowed(NiceName, flags, entry->flags);
       // If the function was disallowed, it STILL should count as having been
@@ -869,7 +869,7 @@ void CommandManager::RegisterLastAnalyzer(const CommandContext& context) {
    if (mLastProcessId != 0) {
       mLastAnalyzerRegistration = repeattypeunique;
       mLastAnalyzerRegisteredId = mLastProcessId;
-      auto lastEffectDesc = XO("Repeat %s").Format(mNiceName);
+      auto lastEffectDesc = TranslatableString("menus", "Repeat %1").arg(mNiceName);
       Modify(wxT("RepeatLastAnalyzer"), lastEffectDesc);
    }
    return;
@@ -881,7 +881,7 @@ void CommandManager::RegisterLastTool(const CommandContext& context) {
    if (mLastProcessId != 0) {
       mLastToolRegistration = repeattypeunique;
       mLastToolRegisteredId = mLastProcessId;
-      auto lastEffectDesc = XO("Repeat %s").Format(mNiceName);
+      auto lastEffectDesc = TranslatableString("menus", "Repeat %1").arg(mNiceName);
       Modify(wxT("RepeatLastTool"), lastEffectDesc);
    }
    return;
@@ -947,7 +947,7 @@ CommandManager::HandleTextualCommand(const CommandID & Str,
             // PRL:  uh oh, mixing internal string (Str) with user-visible
             // (labelPrefix, which was initialized from a user-visible
             // sub-menu name)
-            Str == entry->labelPrefix.Translation() )
+            Str == wxString::FromUTF8(entry->labelPrefix.Translation().c_str()) )
          {
             return HandleCommandEntry(
                entry.get(), flags, alwaysEnabled,
@@ -1084,11 +1084,11 @@ CommandManager::GetPrefixedLabelFromName(const CommandID &name) const
    ) {
       const auto entry = iter->second;
       if (!entry->labelPrefix.empty())
-         return Verbatim( wxT("%s - %s") )
+         return au3::untranslatable(wxT("%1 - %2"))
             .Format(entry->labelPrefix, entry->label)
-               .Stripped();
+               .stripped();
       else
-         return entry->label.Stripped();
+         return entry->label.stripped();
    }
    return {};
 }
@@ -1162,9 +1162,9 @@ void CommandManager::HandleXMLEndTag(const std::string_view& tag)
    /*
    if (tag == "audacitykeyboard") {
       AudacityMessageBox(
-         XO("Loaded %d keyboard shortcuts\n")
+         TranslatableString("menus", "Loaded %1 keyboard shortcuts\n")
             .Format( mXMLKeysRead ),
-         XO("Loading Keyboard Shortcuts"),
+         TranslatableString("menus", "Loading Keyboard Shortcuts"),
          wxOK | wxCENTRE);
    }
    */
@@ -1230,8 +1230,8 @@ void CommandManager::CheckDups()
             msg.Printf(wxT("key combo '%s' assigned to '%s' and '%s'"),
                        // using GET to form debug message
                        mCommandList[i]->key.GET(),
-                       mCommandList[i]->label.Debug(),
-                       mCommandList[j]->label.Debug());
+                       mCommandList[i]->label.debugStr(),
+                       mCommandList[j]->label.debugStr());
             wxASSERT_MSG(mCommandList[i]->key != mCommandList[j]->key, msg);
          }
       }
@@ -1267,8 +1267,8 @@ TranslatableString CommandManager::ReportDuplicateShortcuts()
                   gPrefs->Write(name, NormalizedKeyString{});
 
                   disabledShortcuts +=
-                     XO("\n* %s, because you have assigned the shortcut %s to %s")
-                     .Format(entry2->label.Strip(), entry->key.GET(), entry->label.Strip());
+                     TranslatableString("menus", "\n* %1, because you have assigned the shortcut %2 to %3")
+                     .Format(entry2->label.stripped(), entry->key.GET(), entry->label.stripped());
                }
             }
          }
@@ -1368,9 +1368,9 @@ void CommandManager::TellUserWhyDisallowed(
 {
    // The default string for 'reason' is a catch all.  I hope it won't ever be seen
    // and that we will get something more specific.
-   auto reason = XO("There was a problem with your last action. If you think\nthis is a bug, please tell us exactly where it occurred.");
+   auto reason = TranslatableString("menus", "There was a problem with your last action. If you think\nthis is a bug, please tell us exactly where it occurred.");
    // The default title string is 'Disallowed'.
-   auto untranslatedTitle = XO("Disallowed");
+   auto untranslatedTitle = TranslatableString("menus", "Disallowed");
    wxString helpPage;
 
    bool enableDefaultMessage = true;
@@ -1444,20 +1444,20 @@ void CommandManager::ModifyUndoMenuItems()
 
    if (undoManager.UndoAvailable()) {
       undoManager.GetShortDescription(cur, &desc);
-      Modify(wxT("Undo"), XXO("&Undo %s").Format(desc));
+      Modify(wxT("Undo"), TranslatableString("menus", "&Undo %1").arg(desc));
       Enable(wxT("Undo"), ProjectHistory::Get(project).UndoAvailable());
    }
    else {
-      Modify(wxT("Undo"), XXO("&Undo"));
+      Modify(wxT("Undo"), TranslatableString("menus", "&Undo"));
    }
 
    if (undoManager.RedoAvailable()) {
       undoManager.GetShortDescription(cur+1, &desc);
-      Modify(wxT("Redo"), XXO("&Redo %s").Format( desc ));
+      Modify(wxT("Redo"), TranslatableString("menus", "&Redo %1").arg(desc));
       Enable(wxT("Redo"), ProjectHistory::Get(project).RedoAvailable());
    }
    else {
-      Modify(wxT("Redo"), XXO("&Redo"));
+      Modify(wxT("Redo"), TranslatableString("menus", "&Redo"));
       Enable(wxT("Redo"), false);
    }
 }

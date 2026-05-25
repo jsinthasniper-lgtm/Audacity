@@ -47,7 +47,7 @@ LinkWithTokenDialog::LinkWithTokenDialog(AudiocomTrace trace, wxWindow* parent)
 
             s.AddSpace(0, 4, 0);
 
-            mToken = s.AddTextBox(TranslatableString {}, {}, 60);
+            mToken = s.AddTextBox(::TranslatableString {}, {}, 60);
             mToken->SetName(XO("Token").Translation());
             mToken->Bind(wxEVT_TEXT, [this](auto) { OnTextChanged(); });
 

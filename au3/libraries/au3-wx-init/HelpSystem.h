@@ -38,7 +38,7 @@ class WX_INIT_API HelpSystem
 {
 public:
     /// Displays cuttable information in a text ctrl, with an OK button.
-    static void ShowInfoDialog(wxWindow* parent, const TranslatableString& dlogTitle, const TranslatableString& shortMsg,
+    static void ShowInfoDialog(wxWindow* parent, const ::TranslatableString& dlogTitle, const ::TranslatableString& shortMsg,
                                const wxString& message, const int xSize, const int ySize);
 
     /// Displays a NEW window with wxHTML help.
@@ -48,7 +48,7 @@ public:
     /// (default), then it is the HTML code to display.
     /// @param bModal Whether the resulting window should be modal or not.
     /// Default is modeless dialogue
-    static void ShowHtmlText(wxWindow* pParent, const TranslatableString& Title, const wxString& HtmlText, bool bIsFile = false,
+    static void ShowHtmlText(wxWindow* pParent, const ::TranslatableString& Title, const wxString& HtmlText, bool bIsFile = false,
                              bool bModal = false);
 
     /// Displays a file in your browser, if it's available locally,
@@ -123,7 +123,7 @@ public:
     enum {
         ID = 0
     };
-    BrowserDialog(wxWindow* pParent, const TranslatableString& title);
+    BrowserDialog(wxWindow* pParent, const ::TranslatableString& title);
 
     void OnForward(wxCommandEvent& event);
     void OnBackward(wxCommandEvent& event);

@@ -14,8 +14,8 @@
 #include "Journal.h"
 #include "au3-strings/wxArrayStringEx.h"
 
-int AudacityMessageBox(const TranslatableString& message,
-                       const TranslatableString& caption,
+int AudacityMessageBox(const ::TranslatableString& message,
+                       const ::TranslatableString& caption,
                        long style, wxWindow* parent, int x, int y)
 {
     // wxMessageBox is implemented with native message boxes and does not

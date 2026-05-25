@@ -32,7 +32,7 @@ const auto MessageInternalServerError
     =XO("Audio.com encountered an internal error.");
 const auto MessageUnknownError = XO("Audacity encountered an unknown error.");
 
-TranslatableString GetMessage(const CloudSyncError& error)
+::TranslatableString GetMessage(const CloudSyncError& error)
 {
     switch (error.Type) {
     case CloudSyncError::Authorization:
@@ -48,7 +48,7 @@ TranslatableString GetMessage(const CloudSyncError& error)
     }
 }
 
-TranslatableString GetMessage(const ResponseResult& error)
+::TranslatableString GetMessage(const ResponseResult& error)
 {
     switch (error.Code) {
     case SyncResultCode::Unauthorized:
@@ -126,7 +126,7 @@ void SyncFailedDialog::OnSave(const ResponseResult& error)
 }
 
 SyncFailedDialog::SyncFailedDialog(
-    const AudacityProject* project, const TranslatableString& message,
+    const AudacityProject* project, const ::TranslatableString& message,
     const std::string& log, DialogMode dialogMode)
     : AudioComDialogBase{project, {}, dialogMode}
 {

@@ -21,11 +21,11 @@
 
 #include "AudioUnitUtils.h"
 #include "au3-strings/Identifier.h"
+#include "au3-strings/TranslatableString.h"
 
 class wxCFStringRef;
 class wxMemoryBuffer;
 class EffectDefinitionInterface;
-class TranslatableString;
 struct EffectSettings;
 struct AudioUnitWrapper;
 

@@ -15,10 +15,10 @@ namespace audacity::cloud::audiocom::sync {
 namespace {
 struct DialogProperties final
 {
-    TranslatableString Title;
-    TranslatableString Message;
-    TranslatableString LocalButtonText;
-    TranslatableString RemoteButtonText;
+    ::TranslatableString Title;
+    ::TranslatableString Message;
+    ::TranslatableString LocalButtonText;
+    ::TranslatableString RemoteButtonText;
     bool HasCancelButton {};
 };
 

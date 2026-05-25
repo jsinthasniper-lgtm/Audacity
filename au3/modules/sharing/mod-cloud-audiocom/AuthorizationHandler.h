@@ -54,5 +54,5 @@ struct AuthResult final
 };
 
 AuthResult PerformBlockingAuth(
-    AudacityProject* project, AudiocomTrace trace, const TranslatableString& alternativeActionLabel = {});
+    AudacityProject* project, AudiocomTrace trace, const ::TranslatableString& alternativeActionLabel = {});
 } // namespace audacity::cloud::audiocom

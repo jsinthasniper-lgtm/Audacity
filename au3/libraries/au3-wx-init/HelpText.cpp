@@ -113,7 +113,7 @@ static wxString LinkExpand(const wxString& Text)
     return Temp;
 }
 
-TranslatableString TitleText(const wxString& Key)
+::TranslatableString TitleText(const wxString& Key)
 {
     if (Key == wxT("welcome")) {
         return XO("Welcome!");

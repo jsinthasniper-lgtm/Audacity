@@ -39,7 +39,7 @@ public:
     void OnSize(const wxRect& rect);
     bool IsVisible() const;
 
-    TranslatableString GetText() const;
+    ::TranslatableString GetText() const;
 
 private:
     class StatusWidget;

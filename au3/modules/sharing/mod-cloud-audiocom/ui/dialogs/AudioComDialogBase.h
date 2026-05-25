@@ -54,8 +54,8 @@ protected:
 
     virtual ~AudioComDialogBase() = default;
 
-    void AddTitle(const TranslatableString& title);
-    void AddParagraph(const TranslatableString& paragraph);
+    void AddTitle(const ::TranslatableString& title);
+    void AddParagraph(const ::TranslatableString& paragraph);
 
     enum ButtonType
     {
@@ -65,9 +65,9 @@ protected:
     };
 
     void AddButton(
-        DialogButtonIdentifier identifier, const TranslatableString& text, int type = None);
+        DialogButtonIdentifier identifier, const ::TranslatableString& text, int type = None);
 
-    void SetDialogTitle(const TranslatableString& dialog);
+    void SetDialogTitle(const ::TranslatableString& dialog);
 
     virtual bool HasSeparator() const;
 

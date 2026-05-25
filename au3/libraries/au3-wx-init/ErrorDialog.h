@@ -24,7 +24,7 @@ class ErrorDialog /* not final */ : public wxDialogWrapper
 {
 public:
     // constructors and destructors
-    ErrorDialog(wxWindow* parent, const TranslatableString& dlogTitle, const TranslatableString& message, const ManualPageID& helpPage,
+    ErrorDialog(wxWindow* parent, const ::TranslatableString& dlogTitle, const ::TranslatableString& message, const ManualPageID& helpPage,
                 const std::wstring& log, const bool Close = true, const bool modal = true);
 
     virtual ~ErrorDialog() {}

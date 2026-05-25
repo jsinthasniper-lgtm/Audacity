@@ -66,7 +66,7 @@ typedef enum class FillFormat {
 #define SAMPLE_SIZE_DISK(SampleFormat) (((SampleFormat) == int24Sample) ? \
                                         size_t { 3 } : SAMPLE_SIZE(SampleFormat))
 
-class TranslatableString;
+#include "au3-strings/TranslatableString.h"
 MATH_API TranslatableString GetSampleFormatStr(sampleFormat format);
 
 //! Two sample formats, remembering format of original source and describing stored format

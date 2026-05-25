@@ -14,7 +14,7 @@
 
 #include "../NetworkUtils.h"
 
-class TranslatableString;
+#include "au3-strings/TranslatableString.h"
 
 namespace audacity::network_manager {
 class IResponse;

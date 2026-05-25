@@ -77,7 +77,7 @@ const ReservedCommandFlag& IsCloudProjectFlag()
     static ReservedCommandFlag flag {
         [](const AudacityProject& project)
         { return ProjectCloudExtension::Get(project).IsCloudProject(); },
-        CommandFlagOptions { [](const TranslatableString&) {
+        CommandFlagOptions { [](const ::TranslatableString&) {
                 return XO("Previews can be updated only for Cloud projects");
             } }.QuickTest()
         .Priority(1)

@@ -38,8 +38,8 @@ void wxWidgetsBasicUI::DoYield()
 
 void wxWidgetsBasicUI::DoShowErrorDialog(
     const BasicUI::WindowPlacement& placement,
-    const TranslatableString& dlogTitle,
-    const TranslatableString& message,
+    const ::TranslatableString& dlogTitle,
+    const ::TranslatableString& message,
     const ManualPageID& helpPage,
     const BasicUI::ErrorDialogOptions& options)
 {
@@ -88,7 +88,7 @@ void wxWidgetsBasicUI::DoShowErrorDialog(
 
 BasicUI::MessageBoxResult
 wxWidgetsBasicUI::DoMessageBox(
-    const TranslatableString& message,
+    const ::TranslatableString& message,
     MessageBoxOptions options)
 {
     // Compute the style argument to pass to wxWidgets
@@ -162,10 +162,10 @@ wxWidgetsBasicUI::DoMessageBox(
 }
 
 std::unique_ptr<BasicUI::ProgressDialog>
-wxWidgetsBasicUI::DoMakeProgress(const TranslatableString& title,
-                                 const TranslatableString& message,
+wxWidgetsBasicUI::DoMakeProgress(const ::TranslatableString& title,
+                                 const ::TranslatableString& message,
                                  unsigned flags,
-                                 const TranslatableString& remainingLabelText)
+                                 const ::TranslatableString& remainingLabelText)
 {
     unsigned options = 0;
     if (!(flags & ProgressShowStop)) {
@@ -190,8 +190,8 @@ wxWidgetsBasicUI::DoMakeProgress(const TranslatableString& title,
 
 namespace {
 struct MyGenericProgress : wxGenericProgressDialog, GenericProgressDialog {
-    MyGenericProgress(const TranslatableString& title,
-                      const TranslatableString& message,
+    MyGenericProgress(const ::TranslatableString& title,
+                      const ::TranslatableString& message,
                       wxWindow* parent = nullptr,
                       int style = ProgressAppModal | ProgressShowElapsedTime | ProgressSmooth)
         : wxGenericProgressDialog{
@@ -218,8 +218,8 @@ struct MyGenericProgress : wxGenericProgressDialog, GenericProgressDialog {
 std::unique_ptr<GenericProgressDialog>
 wxWidgetsBasicUI::DoMakeGenericProgress(
     const BasicUI::WindowPlacement& placement,
-    const TranslatableString& title,
-    const TranslatableString& message,
+    const ::TranslatableString& title,
+    const ::TranslatableString& message,
     int style)
 {
     // Compute the style argument to pass to wxWidgets
@@ -241,11 +241,11 @@ wxWidgetsBasicUI::DoMakeGenericProgress(
         title, message, wxWidgetsWindowPlacement::GetParent(placement), flags);
 }
 
-int wxWidgetsBasicUI::DoMultiDialog(const TranslatableString& message,
-                                    const TranslatableString& title,
+int wxWidgetsBasicUI::DoMultiDialog(const ::TranslatableString& message,
+                                    const ::TranslatableString& title,
                                     const TranslatableStrings& buttons,
                                     const ManualPageID& helpPage,
-                                    const TranslatableString& boxMsg, bool log)
+                                    const ::TranslatableString& boxMsg, bool log)
 {
     return ::ShowMultiDialog(message, title, buttons, helpPage, boxMsg, log);
 }

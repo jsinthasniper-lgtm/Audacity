@@ -17,7 +17,7 @@ class LinkAccountDialog final : public AudioComDialogBase
 {
 public:
     LinkAccountDialog(
-        const AudacityProject* project, const TranslatableString& alternativeButtonText = {});
+        const AudacityProject* project, const ::TranslatableString& alternativeButtonText = {});
     ~LinkAccountDialog() override = default;
 
     static DialogButtonIdentifier AlternativeButtonIdentifier();

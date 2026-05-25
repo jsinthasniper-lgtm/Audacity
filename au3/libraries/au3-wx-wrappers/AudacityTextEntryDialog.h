@@ -23,8 +23,8 @@ class WX_WRAPPERS_API AudacityTextEntryDialog : public wxTabTraversalWrapper< wx
 public:
     AudacityTextEntryDialog(
         wxWindow* parent,
-        const TranslatableString& message,
-        const TranslatableString& caption,  // don't use = wxGetTextFromUserPromptStr,
+        const ::TranslatableString& message,
+        const ::TranslatableString& caption,  // don't use = wxGetTextFromUserPromptStr,
         const wxString& value = {},
         long style = wxTextEntryDialogStyle,
         const wxPoint& pos = wxDefaultPosition)

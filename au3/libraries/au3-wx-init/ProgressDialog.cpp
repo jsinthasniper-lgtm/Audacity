@@ -1001,19 +1001,19 @@ ProgressDialog::ProgressDialog()
 {
 }
 
-ProgressDialog::ProgressDialog(const TranslatableString& title,
-                               const TranslatableString& message /* = {}*/,
+ProgressDialog::ProgressDialog(const ::TranslatableString& title,
+                               const ::TranslatableString& message /* = {}*/,
                                int flags /* = pdlgDefaultFlags */,
-                               const TranslatableString& sRemainingLabelText /* = {} */)
+                               const ::TranslatableString& sRemainingLabelText /* = {} */)
     :  wxDialogWrapper()
 {
     Create(title, message, flags, sRemainingLabelText);
 }
 
-ProgressDialog::ProgressDialog(const TranslatableString& title,
+ProgressDialog::ProgressDialog(const ::TranslatableString& title,
                                const MessageTable& columns,
                                int flags /* = pdlgDefaultFlags */,
-                               const TranslatableString& sRemainingLabelText /* = {} */)
+                               const ::TranslatableString& sRemainingLabelText /* = {} */)
     :  wxDialogWrapper()
 {
     Create(title, columns, flags, sRemainingLabelText);
@@ -1115,7 +1115,7 @@ void ProgressDialog::Reinit()
     mYieldsCount = {};
 }
 
-void ProgressDialog::SetDialogTitle(const TranslatableString& title)
+void ProgressDialog::SetDialogTitle(const ::TranslatableString& title)
 {
     SetTitle(title);
 }
@@ -1133,7 +1133,7 @@ void ProgressDialog::AddMessageAsColumn(wxBoxSizer* pSizer,
     // Join strings
     auto sText = column[0];
     std::for_each(column.begin() + 1, column.end(),
-                  [&](const TranslatableString& text)
+                  [&](const ::TranslatableString& text)
     { sText.Join(text, wxT("\n")); });
 
     // Create a statictext object and add to the sizer
@@ -1154,10 +1154,10 @@ void ProgressDialog::AddMessageAsColumn(wxBoxSizer* pSizer,
     pSizer->Add(oText, 1, wxEXPAND | wxALL, 5);
 }
 
-bool ProgressDialog::Create(const TranslatableString& title,
-                            const TranslatableString& message /* = {} */,
+bool ProgressDialog::Create(const ::TranslatableString& title,
+                            const ::TranslatableString& message /* = {} */,
                             int flags /* = pdlgDefaultFlags */,
-                            const TranslatableString& sRemainingLabelText /* = {} */)
+                            const ::TranslatableString& sRemainingLabelText /* = {} */)
 {
     MessageTable columns(1);
     columns.back().push_back(message);
@@ -1173,10 +1173,10 @@ bool ProgressDialog::Create(const TranslatableString& title,
     return result;
 }
 
-bool ProgressDialog::Create(const TranslatableString& title,
+bool ProgressDialog::Create(const ::TranslatableString& title,
                             const MessageTable& columns,
                             int flags /* = pdlgDefaultFlags */,
-                            const TranslatableString& sRemainingLabelText /* = {} */)
+                            const ::TranslatableString& sRemainingLabelText /* = {} */)
 {
     Init();
 
@@ -1354,7 +1354,7 @@ bool ProgressDialog::Create(const TranslatableString& title,
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    int value, const TranslatableString& message)
+    int value, const ::TranslatableString& message)
 {
     using namespace std::chrono;
     auto updatePollTime = finally([this, pollStart = high_resolution_clock::now()] {
@@ -1449,7 +1449,7 @@ ProgressResult ProgressDialog::Update(
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    double current, const TranslatableString& message)
+    double current, const ::TranslatableString& message)
 {
     return Update((int)(current * 1000), message);
 }
@@ -1458,7 +1458,7 @@ ProgressResult ProgressDialog::Update(
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    wxULongLong_t current, wxULongLong_t total, const TranslatableString& message)
+    wxULongLong_t current, wxULongLong_t total, const ::TranslatableString& message)
 {
     if (total != 0) {
         return Update((int)(current * 1000 / total), message);
@@ -1471,7 +1471,7 @@ ProgressResult ProgressDialog::Update(
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    wxLongLong current, wxLongLong total, const TranslatableString& message)
+    wxLongLong current, wxLongLong total, const ::TranslatableString& message)
 {
     if (total.GetValue() != 0) {
         return Update((int)(current.GetValue() * 1000ll / total.GetValue()), message);
@@ -1484,7 +1484,7 @@ ProgressResult ProgressDialog::Update(
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    wxLongLong_t current, wxLongLong_t total, const TranslatableString& message)
+    wxLongLong_t current, wxLongLong_t total, const ::TranslatableString& message)
 {
     if (total != 0) {
         return Update((int)(current * 1000ll / total), message);
@@ -1497,7 +1497,7 @@ ProgressResult ProgressDialog::Update(
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    int current, int total, const TranslatableString& message)
+    int current, int total, const ::TranslatableString& message)
 {
     if (total != 0) {
         return Update((int)(current * ((double)(1000.0 / total))), message);
@@ -1508,7 +1508,7 @@ ProgressResult ProgressDialog::Update(
 
 ProgressResult ProgressDialog::Poll(
     unsigned long long numerator, unsigned long long denominator,
-    const TranslatableString& message)
+    const ::TranslatableString& message)
 {
     return Update(numerator, denominator, message);
 }
@@ -1517,7 +1517,7 @@ ProgressResult ProgressDialog::Poll(
 // Update the time and, optionally, the message
 //
 ProgressResult ProgressDialog::Update(
-    double current, double total, const TranslatableString& message)
+    double current, double total, const ::TranslatableString& message)
 {
     if (total != 0) {
         return Update((int)(current * 1000.0 / total), message);
@@ -1529,7 +1529,7 @@ ProgressResult ProgressDialog::Update(
 //
 // Update the message text
 //
-void ProgressDialog::SetMessage(const TranslatableString& message)
+void ProgressDialog::SetMessage(const ::TranslatableString& message)
 {
     if (!message.empty()) {
         mMessage->SetLabel(message.Translation());
@@ -1650,8 +1650,8 @@ void ProgressDialog::Beep() const
 
 // Confirm action taken by user.
 // Returns TRUE if the user confirms Yes
-bool ProgressDialog::ConfirmAction(const TranslatableString& sPrompt,
-                                   const TranslatableString& sTitle,
+bool ProgressDialog::ConfirmAction(const ::TranslatableString& sPrompt,
+                                   const ::TranslatableString& sTitle,
                                    int iButtonID /* = -1 */)
 {
     // Check if confirmations are enabled?
@@ -1677,10 +1677,10 @@ bool ProgressDialog::ConfirmAction(const TranslatableString& sPrompt,
 }
 
 TimerProgressDialog::TimerProgressDialog(const wxLongLong_t duration,
-                                         const TranslatableString& title,
+                                         const ::TranslatableString& title,
                                          const MessageTable& columns,
                                          int flags /* = pdlgDefaultFlags */,
-                                         const TranslatableString& sRemainingLabelText /* = {} */)
+                                         const ::TranslatableString& sRemainingLabelText /* = {} */)
     : ProgressDialog(title, columns, flags, sRemainingLabelText)
 {
     mDuration = duration;

@@ -34,7 +34,7 @@ class ErrorReportDialog final : public wxDialogWrapper
 {
 public:
     ErrorReportDialog(
-        wxWindow* parent, const TranslatableString& dlogTitle, const TranslatableString& message, const ManualPageID& helpUrl,
+        wxWindow* parent, const ::TranslatableString& dlogTitle, const ::TranslatableString& message, const ManualPageID& helpUrl,
         const wxString& log, const bool modal);
 
     ~ErrorReportDialog();

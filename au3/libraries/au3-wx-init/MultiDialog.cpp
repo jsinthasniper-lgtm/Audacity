@@ -38,8 +38,8 @@
 class MultiDialog final : public wxDialogWrapper
 {
 public:
-    MultiDialog(wxWindow* pParent, const TranslatableString& message, const TranslatableString& title, const TranslatableStrings& buttons,
-                const ManualPageID& helpPage, const TranslatableString& boxMsg, bool log);
+    MultiDialog(wxWindow* pParent, const ::TranslatableString& message, const ::TranslatableString& title, const TranslatableStrings& buttons,
+                const ManualPageID& helpPage, const ::TranslatableString& boxMsg, bool log);
     ~MultiDialog() {}
 
 private:
@@ -62,11 +62,11 @@ EVT_BUTTON(wxID_HELP, MultiDialog::OnHelp)
 END_EVENT_TABLE()
 
 MultiDialog::MultiDialog(wxWindow* pParent,
-                         const TranslatableString& message,
-                         const TranslatableString& title,
+                         const ::TranslatableString& message,
+                         const ::TranslatableString& title,
                          const TranslatableStrings& buttons,
                          const ManualPageID& helpPage,
-                         const TranslatableString& boxMsg,
+                         const ::TranslatableString& boxMsg,
                          bool log)
     : wxDialogWrapper(pParent, wxID_ANY, title,
                       wxDefaultPosition, wxDefaultSize,
@@ -96,7 +96,7 @@ MultiDialog::MultiDialog(wxWindow* pParent,
             S.EndHorizontalLay();
 
             const auto buttonLabels = transform_container<wxArrayStringEx>(
-                buttons, std::mem_fn(&TranslatableString::Translation));
+                buttons, std::mem_fn(&::TranslatableString::Translation));
 
             const auto count = buttons.size();
 
@@ -163,11 +163,11 @@ void MultiDialog::OnHelp(wxCommandEvent& WXUNUSED(event))
     HelpSystem::ShowHelp(FindWindow(wxID_HELP), mHelpPage, true);
 }
 
-int ShowMultiDialog(const TranslatableString& message,
-                    const TranslatableString& title,
+int ShowMultiDialog(const ::TranslatableString& message,
+                    const ::TranslatableString& title,
                     const TranslatableStrings& buttons,
                     const ManualPageID& helpPage,
-                    const TranslatableString& boxMsg, bool log)
+                    const ::TranslatableString& boxMsg, bool log)
 {
     wxWindow* pParent = wxTheApp->GetTopWindow();
 

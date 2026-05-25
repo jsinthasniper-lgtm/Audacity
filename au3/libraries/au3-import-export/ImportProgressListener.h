@@ -10,7 +10,7 @@
 
 #pragma once
 
-class TranslatableString;
+#include "au3-strings/TranslatableString.h"
 
 class ImportFileHandle;
 

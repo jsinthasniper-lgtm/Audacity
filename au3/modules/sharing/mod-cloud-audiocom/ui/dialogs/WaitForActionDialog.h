@@ -17,7 +17,7 @@ class WaitForActionDialog final : public AudioComDialogBase
 {
 public:
     WaitForActionDialog(
-        const AudacityProject* project, const TranslatableString& title   = XO("Waiting for audio.com"), const TranslatableString& message = XO(
+        const AudacityProject* project, const ::TranslatableString& title   = XO("Waiting for audio.com"), const ::TranslatableString& message = XO(
             "An action on audio.com is required before you can continue. Once you are done with it, click Retry"),
         bool retryButton = true);
 
