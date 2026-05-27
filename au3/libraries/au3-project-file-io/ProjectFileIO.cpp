@@ -646,6 +646,7 @@ int ProjectFileIO::Exec(const char* query, const ExecCB& callback, bool silent)
         ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
 
         SetDBError(
+            //: %1 is the SQL command that failed to execute
             TranslatableString("project-file-io", "Failed to execute a project file command:\n\n%1").arg(query),
             TranslatableString::untranslatable(errmsg),
             rc
@@ -1030,6 +1031,7 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
                 "sqlite3.context", "ProjectGileIO::CopyTo.prepare");
 
             SetDBError(
+                //: %1 is the SQL command that could not be prepared
                 TranslatableString("project-file-io", "Unable to prepare project file command:\n\n%1").arg(sql)
                 );
             return false;
@@ -1077,6 +1079,7 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
                     "sqlite3.context", "ProjectGileIO::CopyTo.step");
 
                 SetDBError(
+                    //: %1 is the SQL command that failed
                     TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(sql)
                     );
                 return false;
@@ -1846,6 +1849,7 @@ bool ProjectFileIO::WriteDoc(const char* table,
         ADD_EXCEPTION_CONTEXT("sqlite3.context", "ProjectGileIO::WriteDoc::prepare");
 
         SetDBError(
+            //: %1 is the SQL command that could not be prepared
             TranslatableString("project-file-io", "Unable to prepare project file command:\n\n%1").arg(sql)
             );
         return false;
@@ -1870,6 +1874,7 @@ bool ProjectFileIO::WriteDoc(const char* table,
 
     const auto reportError = [this](auto sql) {
         SetDBError(
+            //: %1 is the SQL command that failed
             TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1")
             .Format(sql));
     };
@@ -2232,6 +2237,7 @@ bool ProjectFileIO::SaveProject(
                 // Additional help via a Help button links to the manual.
                 ShowError({},
                           TranslatableString("project-file-io", "Error Saving Project"),
+                          //: %1 is the underlying error message
                           TranslatableString("project-file-io", "The project failed to open, possibly due to limited space\non the storage device.\n\n%1").arg(GetLastError()),
                           "Error:_Disk_full_or_not_writable");
 
@@ -2251,6 +2257,7 @@ bool ProjectFileIO::SaveProject(
             // Additional help via a Help button links to the manual.
             ShowError({},
                       TranslatableString("project-file-io", "Error Saving Project"),
+                      //: %1 is the underlying error message
                       TranslatableString("project-file-io", "Unable to remove autosave information, possibly due to limited space\non the storage device.\n\n%1").arg(GetLastError()),
                       "Error:_Disk_full_or_not_writable");
 

@@ -64,6 +64,7 @@ bool XMLFileReader::Parse(XMLTagHandler* baseHandler,
                 XML_ErrorString(XML_GetErrorCode(mParser)) // , {}
                 );
 
+            //: %1 is the parser error message, %2 is the line number in the file
             mErrorStr = TranslatableString("xml", "Error: %1 at line %2").arg(mLibraryErrorStr).arg((long unsigned int)XML_GetCurrentLineNumber(mParser));
 
             theXMLFile.Close();
@@ -260,6 +261,7 @@ bool XMLFileReader::ParseBuffer(
                 XML_ErrorString(XML_GetErrorCode(mParser)) // , {}
                 );
 
+        //: %1 is the parser error message, %2 is the line number in the file
         mErrorStr = TranslatableString("xml", "Error: %1 at line %2")
                     .Format(
             mLibraryErrorStr,

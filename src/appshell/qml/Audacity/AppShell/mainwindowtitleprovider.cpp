@@ -108,6 +108,7 @@ void MainWindowTitleProvider::update()
     const bool projectModified = project->hasUnsavedChanges();
     setTitle(projectTitle.isEmpty()
              ? muse::qtrc("appshell", "Audacity 4")
+             //: %1 is the project title, %2 is the modified marker ("* ") shown when there are unsaved changes
              : muse::qtrc("appshell", "%1 %2- Audacity 4").arg(projectTitle, projectModified ? QString("* ") : QString()));
 
     setFilePath(project->path().toQString());

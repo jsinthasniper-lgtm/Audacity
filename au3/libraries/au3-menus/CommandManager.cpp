@@ -869,6 +869,7 @@ void CommandManager::RegisterLastAnalyzer(const CommandContext& context) {
    if (mLastProcessId != 0) {
       mLastAnalyzerRegistration = repeattypeunique;
       mLastAnalyzerRegisteredId = mLastProcessId;
+      //: %1 is the name of the last analyzer used
       auto lastEffectDesc = TranslatableString("menus", "Repeat %1").arg(mNiceName);
       Modify(wxT("RepeatLastAnalyzer"), lastEffectDesc);
    }
@@ -881,6 +882,7 @@ void CommandManager::RegisterLastTool(const CommandContext& context) {
    if (mLastProcessId != 0) {
       mLastToolRegistration = repeattypeunique;
       mLastToolRegisteredId = mLastProcessId;
+      //: %1 is the name of the last tool used
       auto lastEffectDesc = TranslatableString("menus", "Repeat %1").arg(mNiceName);
       Modify(wxT("RepeatLastTool"), lastEffectDesc);
    }
@@ -1267,6 +1269,7 @@ TranslatableString CommandManager::ReportDuplicateShortcuts()
                   gPrefs->Write(name, NormalizedKeyString{});
 
                   disabledShortcuts +=
+                     //: %1 is the menu command whose shortcut was disabled, %2 is the keyboard shortcut, %3 is the command you assigned that shortcut to
                      TranslatableString("menus", "\n* %1, because you have assigned the shortcut %2 to %3")
                      .Format(entry2->label.stripped(), entry->key.GET(), entry->label.stripped());
                }
@@ -1444,6 +1447,7 @@ void CommandManager::ModifyUndoMenuItems()
 
    if (undoManager.UndoAvailable()) {
       undoManager.GetShortDescription(cur, &desc);
+      //: %1 is the description of the action that will be undone
       Modify(wxT("Undo"), TranslatableString("menus", "&Undo %1").arg(desc));
       Enable(wxT("Undo"), ProjectHistory::Get(project).UndoAvailable());
    }
@@ -1453,6 +1457,7 @@ void CommandManager::ModifyUndoMenuItems()
 
    if (undoManager.RedoAvailable()) {
       undoManager.GetShortDescription(cur+1, &desc);
+      //: %1 is the description of the action that will be redone
       Modify(wxT("Redo"), TranslatableString("menus", "&Redo %1").arg(desc));
       Enable(wxT("Redo"), ProjectHistory::Get(project).RedoAvailable());
    }
