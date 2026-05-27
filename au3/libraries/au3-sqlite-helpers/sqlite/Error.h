@@ -8,7 +8,7 @@
 
 #include <string>
 
-#include "au3-strings/TranslatableString.h"
+class TranslatableString;
 
 namespace audacity::sqlite {
 //! A class representing an error in SQLite

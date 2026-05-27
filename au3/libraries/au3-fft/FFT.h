@@ -34,7 +34,7 @@
 
 #include <wx/defs.h>
 
-#include "au3-strings/TranslatableString.h"
+class TranslatableString;
 
 /*
   Salvo Ventura - November 2006

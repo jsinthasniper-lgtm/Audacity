@@ -28,7 +28,7 @@ class ComponentInterface;
 class PluginProvider;
 class wxWindow;
 using PluginID = wxString;
-#include "au3-strings/TranslatableString.h"
+class TranslatableString;
 
 //
 // Module Manager

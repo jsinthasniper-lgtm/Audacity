@@ -11,7 +11,7 @@
 #ifndef __AUDACITY_HELP_TEXT__
 #define __AUDACITY_HELP_TEXT__
 
-#include "au3-strings/TranslatableString.h"
+class TranslatableString;
 class wxString;
 #include "au3-strings/Identifier.h"
 

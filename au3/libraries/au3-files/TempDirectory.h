@@ -13,7 +13,7 @@
 
 #include "au3-basic-ui/BasicUI.h"
 
-#include "au3-strings/TranslatableString.h"
+class TranslatableString;
 class wxWindow;
 
 #include "au3-strings/Identifier.h"

@@ -15,7 +15,7 @@
 #include <vector>
 class wxWindow;
 
-#include "au3-strings/TranslatableString.h"
+class TranslatableString;
 namespace FileNames {
 enum class Operation;
 struct FileType;

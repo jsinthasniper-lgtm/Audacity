@@ -10,8 +10,6 @@
 
 #pragma once
 
-#include "au3-strings/TranslatableString.h"
-
 class ImportFileHandle;
 
 ///\brief Interface used to report on import state and progress
