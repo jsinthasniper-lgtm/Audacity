@@ -42,6 +42,21 @@ static const muse::actions::ActionCode OPEN_METADATA_DIALOG("open-metadata-dialo
 static const muse::actions::ActionCode OPEN_CUSTOM_MAPPING("open-custom-mapping");
 static const muse::actions::ActionQuery OPEN_CLOUD_AUDIO_FILE_URI("audacity://cloud/open-audio-file");
 
+namespace {
+au::au3cloud::UploadMode toUploadMode(CloudSaveMode mode)
+{
+    switch (mode) {
+    case CloudSaveMode::CreateNew:
+        return au::au3cloud::UploadMode::CreateNew;
+    case CloudSaveMode::ForceOverwrite:
+        return au::au3cloud::UploadMode::ForceOverwrite;
+    case CloudSaveMode::Normal:
+    default:
+        return au::au3cloud::UploadMode::Normal;
+    }
+}
+}
+
 ProjectActionsController::ProjectActionsController(muse::modularity::ContextPtr ctx)
     : muse::Contextable(ctx)
 {
@@ -529,7 +544,7 @@ bool ProjectActionsController::saveProject(const muse::io::path_t& path)
     return saveProject(SaveMode::Save);
 }
 
-bool ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& cloudInfo, SaveMode saveMode, bool forceOverwrite)
+bool ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& cloudInfo, CloudSaveMode cloudSaveMode)
 {
     if (!audioComService()->enabled()) {
         LOGE() << "Cloud support is not available";
@@ -556,7 +571,7 @@ bool ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& cloudI
 
     auto [uploadRet, progress] = audioComService()->uploadProject(project, cloudInfo.name.toStdString(), [this, projectFilePath]() {
         return saveProjectLocally(projectFilePath, SaveMode::Save);
-    }, forceOverwrite);
+    }, toUploadMode(cloudSaveMode));
 
     if (!uploadRet) {
         handleCloudSaveError(uploadRet);
@@ -820,7 +835,7 @@ bool ProjectActionsController::saveProjectAt(const SaveLocation& location, SaveM
     }
 
     if (location.isCloud()) {
-        return saveProjectToCloud(location.cloudInfo(), saveMode);
+        return saveProjectToCloud(location.cloudInfo());
     }
 
     return false;
@@ -876,7 +891,7 @@ muse::Ret ProjectActionsController::openProject(const muse::io::path_t& path, co
     }
 
     //! Step 5. If it's a cloud project, download the latest version
-    if (configuration()->isCloudProject(actualPath)) {
+    if (audioComService()->isCloudProject(actualPath)) {
         return openCloudProject(actualPath, projectId);
     }
 
@@ -1351,13 +1366,6 @@ muse::Ret ProjectActionsController::ensureAuthorization()
 void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, const io::path_t& localPath,
                                                     const std::string& cloudProjectId)
 {
-    using Err = au::au3cloud::Err;
-    const auto err = static_cast<Err>(error.code());
-
-    if (err == Err::SyncResultNotFound && fileSystem()->exists(localPath)) {
-        doOpenProject(localPath);
-    }
-
     const auto ret = openSaveProjectScenario()->showCloudOpenError(error, localPath);
 
     switch (ret.code()) {
@@ -1365,24 +1373,46 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
         doOpenProject(localPath);
         break;
     case IOpenSaveProjectScenario::RET_CODE_SAVE_LOCALLY_AND_REMOVE_CACHE: {
+        const auto ret = doOpenProject(localPath);
+        if (!ret) {
+            LOGE() << ret.toString();
+            break;
+        }
+
         IAudacityProjectPtr project = currentProject();
         if (!project) {
             break;
         }
+
         const auto askRet = openSaveProjectScenario()->askLocalPath(project, SaveMode::Save);
         if (!askRet.ret || askRet.val.empty()) {
             break;
         }
-        saveProjectLocally(askRet.val, SaveMode::Save);
-        fileSystem()->remove(localPath);
+
+        audioComService()->deleteCloudProject(localPath);
+
+        const auto newPath = askRet.val;
+        saveProjectLocally(newPath, SaveMode::Save);
+
+        if (newPath != localPath) {
+            fileSystem()->remove(localPath);
+        }
         break;
     }
     case IOpenSaveProjectScenario::RET_CODE_SAVE_TO_CLOUD: {
+        const auto ret = doOpenProject(localPath);
+        if (!ret) {
+            LOGE() << ret.toString();
+            break;
+        }
+
         IAudacityProjectPtr project = currentProject();
         if (!project) {
             break;
         }
-        saveProjectToCloud(CloudProjectInfo { QUrl {}, {}, project->displayName() }, SaveMode::Save);
+
+        audioComService()->deleteCloudProject(localPath);
+        saveProjectToCloud(CloudProjectInfo { QUrl {}, {}, project->displayName() }, CloudSaveMode::CreateNew);
         break;
     }
     case IOpenSaveProjectScenario::RET_CODE_OPEN_CLOUD_FORCE:
@@ -1425,15 +1455,29 @@ void ProjectActionsController::handleCloudSaveError(const muse::Ret& error)
         if (!askRet.ret || askRet.val.empty()) {
             break;
         }
-        saveProjectLocally(askRet.val, SaveMode::Save);
-        fileSystem()->remove(oldPath);
+
+        audioComService()->deleteCloudProject(oldPath);
+
+        const auto newPath = askRet.val;
+        saveProjectLocally(newPath, SaveMode::Save);
+
+        if (newPath != oldPath) {
+            fileSystem()->remove(oldPath);
+        }
         break;
     }
     case IOpenSaveProjectScenario::RET_CODE_SAVE_TO_CLOUD:
-        saveProjectToCloud(CloudProjectInfo { QUrl {}, {}, project->displayName() }, SaveMode::Save);
+        if (!project) {
+            return;
+        }
+        audioComService()->deleteCloudProject(project->path());
+        saveProjectToCloud(CloudProjectInfo { QUrl {}, {}, project->displayName() }, CloudSaveMode::CreateNew);
         break;
     case IOpenSaveProjectScenario::RET_CODE_SAVE_TO_CLOUD_FORCE:
-        saveProjectToCloud(CloudProjectInfo { QUrl {}, {}, project->displayName() }, SaveMode::Save, true);
+        if (!project) {
+            return;
+        }
+        saveProjectToCloud(CloudProjectInfo { QUrl {}, {}, project->displayName() }, CloudSaveMode::ForceOverwrite);
         break;
     case IOpenSaveProjectScenario::RET_CODE_CLOSE_AND_OPEN_CLOUD_FORCE: {
         const io::path_t localPath = project->path();
