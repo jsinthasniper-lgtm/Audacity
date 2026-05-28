@@ -35,13 +35,13 @@ size_t OffsetPosition(size_t position, size_t length)
 }
 }
 
-AccessibleLinksFormatter::AccessibleLinksFormatter(TranslatableString message)
+AccessibleLinksFormatter::AccessibleLinksFormatter(::TranslatableString message)
     : mMessage(std::move(message))
 {
 }
 
 AccessibleLinksFormatter& AccessibleLinksFormatter::FormatLink(
-    wxString placeholder, TranslatableString value, std::string targetURL)
+    wxString placeholder, ::TranslatableString value, std::string targetURL)
 {
     mFormatArguments.push_back({
         std::move(placeholder),
@@ -54,7 +54,7 @@ AccessibleLinksFormatter& AccessibleLinksFormatter::FormatLink(
 }
 
 AccessibleLinksFormatter& AccessibleLinksFormatter::FormatLink(
-    wxString placeholder, TranslatableString value,
+    wxString placeholder, ::TranslatableString value,
     LinkClickedHandler handler)
 {
     mFormatArguments.push_back({

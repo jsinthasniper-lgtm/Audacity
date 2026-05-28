@@ -28,6 +28,6 @@ public:
 
 private:
     SyncFailedDialog(
-        const AudacityProject* project, const TranslatableString& message, const std::string& log, DialogMode dialogMode);
+        const AudacityProject* project, const ::TranslatableString& message, const std::string& log, DialogMode dialogMode);
 };
 } // namespace audacity::cloud::audiocom::sync

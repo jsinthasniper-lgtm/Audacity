@@ -179,7 +179,7 @@ public:
         return ComponentInterfaceSymbol { XO("Cloud") };
     }
 
-    TranslatableString GetDescription() const override
+    ::TranslatableString GetDescription() const override
     {
         return XO("Preferences for Cloud");
     }

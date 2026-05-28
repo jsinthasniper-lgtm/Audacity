@@ -44,7 +44,7 @@ wxAccStatus WindowAccessible::GetName(int childId, wxString* name)
 
 #include <wx/slider.h>
 
-SliderAx::SliderAx(wxWindow* window, const TranslatableString& fmt)
+SliderAx::SliderAx(wxWindow* window, const ::TranslatableString& fmt)
     : WindowAccessible(window)
 {
     mParent = window;

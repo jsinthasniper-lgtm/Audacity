@@ -33,21 +33,21 @@ enum class ChoiceMode
 };
 struct DialogDescription final
 {
-    TranslatableString DialogTitle;
+    ::TranslatableString DialogTitle;
 
     // This pointer to the image is initialized on module load, we have to use a
     // pointer pointer here
     wxBitmap** RemoteImage;
-    TranslatableString RemoteTitle;
-    TranslatableString RemoteDescription;
-    TranslatableString RemoteButtonLabel;
+    ::TranslatableString RemoteTitle;
+    ::TranslatableString RemoteDescription;
+    ::TranslatableString RemoteButtonLabel;
 
     wxBitmap** LocalImage;
-    TranslatableString LocalTitle;
-    TranslatableString LocalDescription;
-    TranslatableString LocalButtonTitle;
+    ::TranslatableString LocalTitle;
+    ::TranslatableString LocalDescription;
+    ::TranslatableString LocalButtonTitle;
 
-    TranslatableString DoNotShowLabel;
+    ::TranslatableString DoNotShowLabel;
 
     EnumSetting<CloudLocationMode>& LocationMode;
 
@@ -118,7 +118,7 @@ std::unique_ptr<wxBoxSizer> SetupVerticalSizer(
 }
 
 wxButton* CreateButton(
-    wxWindow* parent, const wxFont& font, const TranslatableString& label)
+    wxWindow* parent, const wxFont& font, const ::TranslatableString& label)
 {
     const auto transalatedLabel = label.Translation();
 

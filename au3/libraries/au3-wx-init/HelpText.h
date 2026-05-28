@@ -20,7 +20,7 @@ struct URLStringTag;
 using URLString = TaggedIdentifier< URLStringTag >;
 
 WX_INIT_API wxString HelpText(const wxString& Key);
-WX_INIT_API TranslatableString TitleText(const wxString& Key);
+WX_INIT_API ::TranslatableString TitleText(const wxString& Key);
 
 extern WX_INIT_API const wxString VerCheckArgs();
 extern WX_INIT_API const URLString VerCheckUrl();

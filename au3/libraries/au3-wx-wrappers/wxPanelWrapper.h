@@ -48,7 +48,7 @@ public:
         const wxSize& size = wxDefaultSize,
         long style = wxTAB_TRAVERSAL | wxNO_BORDER,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("Panel"))
+        const ::TranslatableString& name = XO("Panel"))
         : wxTabTraversalWrapper<wxPanel>(
             parent, winid, pos, size, style, name.Translation())
     {}
@@ -61,7 +61,7 @@ public:
         const wxSize& size = wxDefaultSize,
         long style = wxTAB_TRAVERSAL | wxNO_BORDER,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("Panel"))
+        const ::TranslatableString& name = XO("Panel"))
     {
         return wxTabTraversalWrapper<wxPanel>::Create(
             parent, winid, pos, size, style, name.Translation()
@@ -69,9 +69,9 @@ public:
     }
 
     // overload and hide the inherited functions that take naked wxString:
-    void SetLabel(const TranslatableString& label);
-    void SetName(const TranslatableString& name);
-    void SetToolTip(const TranslatableString& toolTip);
+    void SetLabel(const ::TranslatableString& label);
+    void SetName(const ::TranslatableString& name);
+    void SetToolTip(const ::TranslatableString& toolTip);
     // Set the name to equal the label:
     void SetName();
 };
@@ -85,12 +85,12 @@ public:
     // Constructor with no modal flag - the new convention.
     wxDialogWrapper(
         wxWindow* parent, wxWindowID id,
-        const TranslatableString& title,
+        const ::TranslatableString& title,
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize,
         long style = wxDEFAULT_DIALOG_STYLE,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("Dialog"))
+        const ::TranslatableString& name = XO("Dialog"))
         : wxTabTraversalWrapper<wxDialog>(
             parent, id, title.Translation(), pos, size, style, name.Translation())
     {}
@@ -98,12 +98,12 @@ public:
     // Pseudo ctor
     bool Create(
         wxWindow* parent, wxWindowID id,
-        const TranslatableString& title,
+        const ::TranslatableString& title,
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize,
         long style = wxDEFAULT_DIALOG_STYLE,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("Dialog"))
+        const ::TranslatableString& name = XO("Dialog"))
     {
         return wxTabTraversalWrapper<wxDialog>::Create(
             parent, id, title.Translation(), pos, size, style, name.Translation()
@@ -111,9 +111,9 @@ public:
     }
 
     // overload and hide the inherited functions that take naked wxString:
-    void SetTitle(const TranslatableString& title);
-    void SetLabel(const TranslatableString& title);
-    void SetName(const TranslatableString& title);
+    void SetTitle(const ::TranslatableString& title);
+    void SetLabel(const ::TranslatableString& title);
+    void SetName(const ::TranslatableString& title);
     // Set the name to equal the title:
     void SetName();
 };
@@ -123,18 +123,18 @@ public:
 class WX_WRAPPERS_API wxDirDialogWrapper : public wxTabTraversalWrapper<wxDirDialog>
 {
 public:
-    static const TranslatableString DefaultDialogPrompt;
+    static const ::TranslatableString DefaultDialogPrompt;
 
     // Constructor with no modal flag - the new convention.
     wxDirDialogWrapper(
         wxWindow* parent,
-        const TranslatableString& message = DefaultDialogPrompt,
+        const ::TranslatableString& message = DefaultDialogPrompt,
         const wxString& defaultPath = {},
         long style = wxDD_DEFAULT_STYLE,
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("Directory Dialog"))
+        const ::TranslatableString& name = XO("Directory Dialog"))
         : wxTabTraversalWrapper<wxDirDialog>(
             parent, message.Translation(), defaultPath, style, pos, size,
             name.Translation())
@@ -143,13 +143,13 @@ public:
     // Pseudo ctor
     void Create(
         wxWindow* parent,
-        const TranslatableString& message = XO("Select a directory"),
+        const ::TranslatableString& message = XO("Select a directory"),
         const wxString& defaultPath = {},
         long style = wxDD_DEFAULT_STYLE,
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("Directory Dialog"))
+        const ::TranslatableString& name = XO("Directory Dialog"))
     {
         wxTabTraversalWrapper<wxDirDialog>::Create(
             parent, message.Translation(), defaultPath, style, pos, size,
@@ -168,7 +168,7 @@ public:
     // Constructor with no modal flag - the new convention.
     FileDialogWrapper(
         wxWindow* parent,
-        const TranslatableString& message,
+        const ::TranslatableString& message,
         const FilePath& defaultDir,
         const FilePath& defaultFile,
         const FileNames::FileTypes& fileTypes,
@@ -176,7 +176,7 @@ public:
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& sz = wxDefaultSize,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("File Dialog"))
+        const ::TranslatableString& name = XO("File Dialog"))
         : wxTabTraversalWrapper<FileDialog>(
             parent, message.Translation(), defaultDir, defaultFile,
             FileNames::FormatWildcard(fileTypes),
@@ -186,7 +186,7 @@ public:
     // Pseudo ctor
     void Create(
         wxWindow* parent,
-        const TranslatableString& message,
+        const ::TranslatableString& message,
         const FilePath& defaultDir,
         const FilePath& defaultFile,
         const FileNames::FileTypes& fileTypes,
@@ -194,7 +194,7 @@ public:
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& sz = wxDefaultSize,
         // Important:  default window name localizes!
-        const TranslatableString& name = XO("File Dialog"))
+        const ::TranslatableString& name = XO("File Dialog"))
     {
         wxTabTraversalWrapper<FileDialog>::Create(
             parent, message.Translation(), defaultDir, defaultFile,
@@ -215,8 +215,8 @@ class WX_WRAPPERS_API AudacityMessageDialog : public wxTabTraversalWrapper< wxMe
 public:
     AudacityMessageDialog(
         wxWindow* parent,
-        const TranslatableString& message,
-        const TranslatableString& caption,  // don't use = wxMessageBoxCaptionStr,
+        const ::TranslatableString& message,
+        const ::TranslatableString& caption,  // don't use = wxMessageBoxCaptionStr,
         long style = wxOK | wxCENTRE,
         const wxPoint& pos = wxDefaultPosition)
         : wxTabTraversalWrapper< wxMessageDialog>

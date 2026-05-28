@@ -71,11 +71,11 @@ public:
     }
 
     void
-    SetText(AudacityProject& project, const TranslatableString& msg) override
+    SetText(AudacityProject& project, const ::TranslatableString& msg) override
     {
     }
 
-    TranslatableString GetText(const AudacityProject& project) const override
+    ::TranslatableString GetText(const AudacityProject& project) const override
     {
         return CloudSyncStatusField::Get(project).GetText();
     }
@@ -156,10 +156,10 @@ public:
                : mSyncedBitmap;
     }
 
-    TranslatableString GetTranslatableText() const
+    ::TranslatableString GetTranslatableText() const
     {
         if (mOwner.mState == State::Uploading) {
-            return TranslatableString { CloudSyncProgressMessage }
+            return ::TranslatableString { CloudSyncProgressMessage }
         }
         .Format(
             mOwner.mProgress);
@@ -316,7 +316,7 @@ public:
             =GetTextExtent(CloudSyncFailedMessage.Translation()).x;
 
         mCloudSyncProgressMessageWidth
-            =GetTextExtent(TranslatableString { CloudSyncProgressMessage }
+            =GetTextExtent(::TranslatableString { CloudSyncProgressMessage }
                            .Format(100)
                            .Translation())
               .x;
@@ -377,7 +377,7 @@ bool CloudSyncStatusField::IsVisible() const
     return mState != State::Hidden;
 }
 
-TranslatableString CloudSyncStatusField::GetText() const
+::TranslatableString CloudSyncStatusField::GetText() const
 {
     return {};
 }

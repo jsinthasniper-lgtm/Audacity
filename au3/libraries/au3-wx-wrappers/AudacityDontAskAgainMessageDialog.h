@@ -16,7 +16,7 @@ class WX_WRAPPERS_API AudacityDontAskAgainMessageDialog : public wxDialogWrapper
 {
 public:
     AudacityDontAskAgainMessageDialog(
-        wxWindow* parent, const TranslatableString& caption, const TranslatableString& message);
+        wxWindow* parent, const ::TranslatableString& caption, const ::TranslatableString& message);
 
     bool ShowDialog();
     bool IsChecked() const;

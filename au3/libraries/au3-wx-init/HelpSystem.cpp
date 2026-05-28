@@ -53,7 +53,7 @@ namespace {
 class HtmlTextHelpDialog final : public BrowserDialog
 {
 public:
-    HtmlTextHelpDialog(wxWindow* pParent, const TranslatableString& title)
+    HtmlTextHelpDialog(wxWindow* pParent, const ::TranslatableString& title)
         : BrowserDialog{pParent, title}
     {
 #if !wxCHECK_VERSION(3, 0, 0)
@@ -77,8 +77,8 @@ public:
 /// in one place.  Other considerations like screen readers are also
 /// handled by having the code in one place.
 void HelpSystem::ShowInfoDialog(wxWindow* parent,
-                                const TranslatableString& dlogTitle,
-                                const TranslatableString& shortMsg,
+                                const ::TranslatableString& dlogTitle,
+                                const ::TranslatableString& shortMsg,
                                 const wxString& message,
                                 const int xSize, const int ySize)
 {
@@ -115,7 +115,7 @@ void HelpSystem::ShowInfoDialog(wxWindow* parent,
 }
 
 void HelpSystem::ShowHtmlText(wxWindow* pParent,
-                              const TranslatableString& Title,
+                              const ::TranslatableString& Title,
                               const wxString& HtmlText,
                               bool bIsFile,
                               bool bModal)
@@ -404,7 +404,7 @@ EVT_BUTTON(wxID_CANCEL,   BrowserDialog::OnClose)
 EVT_KEY_DOWN(BrowserDialog::OnKeyDown)
 END_EVENT_TABLE()
 
-BrowserDialog::BrowserDialog(wxWindow* pParent, const TranslatableString& title)
+BrowserDialog::BrowserDialog(wxWindow* pParent, const ::TranslatableString& title)
     : wxDialogWrapper{pParent, ID, title, wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER /*| wxMAXIMIZE_BOX */}
 {
     int width, height;

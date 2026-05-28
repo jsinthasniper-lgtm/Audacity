@@ -43,8 +43,8 @@ END_EVENT_TABLE()
 
 ErrorDialog::ErrorDialog(
     wxWindow* parent,
-    const TranslatableString& dlogTitle,
-    const TranslatableString& message,
+    const ::TranslatableString& dlogTitle,
+    const ::TranslatableString& message,
     const ManualPageID& helpPage,
     const std::wstring& log,
     const bool Close, const bool modal)

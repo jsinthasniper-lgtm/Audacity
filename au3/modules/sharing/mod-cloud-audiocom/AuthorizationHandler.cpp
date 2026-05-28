@@ -78,7 +78,7 @@ AuthorizationHandler& GetAuthorizationHandler()
 
 AuthResult PerformBlockingAuth(
     AudacityProject* project, AudiocomTrace trace,
-    const TranslatableString& alternativeActionLabel)
+    const ::TranslatableString& alternativeActionLabel)
 {
     using namespace sync;
     auto& oauthService = GetOAuthService();

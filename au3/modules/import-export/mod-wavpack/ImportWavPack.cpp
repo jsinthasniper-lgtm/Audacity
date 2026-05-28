@@ -36,7 +36,7 @@
 
 #include "ImportWavPack.h"
 
-#define DESC XO("WavPack files")
+#define DESC TranslatableString("import-export", "WavPack files")
 
 static const auto exts = {
     wxT("wv")
@@ -225,7 +225,7 @@ void WavPackImportFileHandle::Import(
 
     if (WavpackGetNumErrors(mWavPackContext)) {
         ImportUtils::ShowMessageBox(
-            XO("Encountered %d errors decoding WavPack file!").Format(WavpackGetNumErrors(mWavPackContext)));
+            TranslatableString("import-export", "Encountered %1 errors decoding WavPack file!").arg(WavpackGetNumErrors(mWavPackContext)));
     }
 
     if (IsCancelled()) {

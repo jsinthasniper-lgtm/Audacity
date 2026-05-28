@@ -15,7 +15,7 @@
 
 FilePath
 SelectFile(FileNames::Operation op,
-           const TranslatableString& message,
+           const ::TranslatableString& message,
            const FilePath& default_path,
            const FilePath& default_filename,
            const FileExtension& default_extension,

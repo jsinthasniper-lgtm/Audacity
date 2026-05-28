@@ -53,10 +53,10 @@ public:
     ProgressDialog();
 
     // Display a simple message.
-    ProgressDialog(const TranslatableString& title, const TranslatableString& message = {}, int flags = pdlgDefaultFlags,
-                   const TranslatableString& sRemainingLabelText = {});
+    ProgressDialog(const ::TranslatableString& title, const ::TranslatableString& message = {}, int flags = pdlgDefaultFlags,
+                   const ::TranslatableString& sRemainingLabelText = {});
 
-    using MessageColumn = std::vector< TranslatableString >;
+    using MessageColumn = std::vector< ::TranslatableString >;
     using MessageTable = std::vector< MessageColumn >;
 
 protected:
@@ -65,36 +65,36 @@ protected:
     // Each member of a column is a string that should have no newlines,
     // and each column should have the same number of elements, to make
     // proper correspondences, but this is not checked.
-    ProgressDialog(const TranslatableString& title, const MessageTable& columns, int flags = pdlgDefaultFlags,
-                   const TranslatableString& sRemainingLabelText = {});
+    ProgressDialog(const ::TranslatableString& title, const MessageTable& columns, int flags = pdlgDefaultFlags,
+                   const ::TranslatableString& sRemainingLabelText = {});
 
 public:
     virtual ~ProgressDialog();
 
-    bool Create(const TranslatableString& title, const TranslatableString& message = {}, int flags = pdlgDefaultFlags,
-                const TranslatableString& sRemainingLabelText = {});
+    bool Create(const ::TranslatableString& title, const ::TranslatableString& message = {}, int flags = pdlgDefaultFlags,
+                const ::TranslatableString& sRemainingLabelText = {});
 
     void Reinit() override;
 
-    void SetDialogTitle(const TranslatableString& title) override;
+    void SetDialogTitle(const ::TranslatableString& title) override;
 
 protected:
-    bool Create(const TranslatableString& title, const MessageTable& columns, int flags = pdlgDefaultFlags,
-                const TranslatableString& sRemainingLabelText = {});
+    bool Create(const ::TranslatableString& title, const MessageTable& columns, int flags = pdlgDefaultFlags,
+                const ::TranslatableString& sRemainingLabelText = {});
 
 public:
-    ProgressResult Update(int value, const TranslatableString& message = {});
-    ProgressResult Update(double current, const TranslatableString& message = {});
-    ProgressResult Update(double current, double total, const TranslatableString& message = {});
-    ProgressResult Update(wxULongLong_t current, wxULongLong_t total, const TranslatableString& message = {});
-    ProgressResult Update(wxLongLong current, wxLongLong total, const TranslatableString& message = {});
-    ProgressResult Update(wxLongLong_t current, wxLongLong_t total, const TranslatableString& message = {});
-    ProgressResult Update(int current, int total, const TranslatableString& message = {});
+    ProgressResult Update(int value, const ::TranslatableString& message = {});
+    ProgressResult Update(double current, const ::TranslatableString& message = {});
+    ProgressResult Update(double current, double total, const ::TranslatableString& message = {});
+    ProgressResult Update(wxULongLong_t current, wxULongLong_t total, const ::TranslatableString& message = {});
+    ProgressResult Update(wxLongLong current, wxLongLong total, const ::TranslatableString& message = {});
+    ProgressResult Update(wxLongLong_t current, wxLongLong_t total, const ::TranslatableString& message = {});
+    ProgressResult Update(int current, int total, const ::TranslatableString& message = {});
 
     ProgressResult Poll(
-        unsigned long long numerator, unsigned long long denominator, const TranslatableString& message = {}) override;
+        unsigned long long numerator, unsigned long long denominator, const ::TranslatableString& message = {}) override;
 
-    void SetMessage(const TranslatableString& message) override;
+    void SetMessage(const ::TranslatableString& message) override;
 
 protected:
     wxWindowRef mHadFocus;
@@ -126,7 +126,7 @@ private:
     void OnCloseWindow(wxCloseEvent& e);
     void Beep() const;
 
-    bool ConfirmAction(const TranslatableString& sPrompt, const TranslatableString& sTitle, int iButtonID = -1);
+    bool ConfirmAction(const ::TranslatableString& sPrompt, const ::TranslatableString& sTitle, int iButtonID = -1);
 
     void AddMessageAsColumn(wxBoxSizer* pSizer, const MessageColumn& column, bool bFirstColumn);
 
@@ -151,8 +151,8 @@ private:
 class WX_INIT_API TimerProgressDialog final : public ProgressDialog
 {
 public:
-    TimerProgressDialog(const wxLongLong_t duration, const TranslatableString& title, const MessageTable& columns,
-                        int flags = pdlgDefaultFlags, const TranslatableString& sRemainingLabelText = {});
+    TimerProgressDialog(const wxLongLong_t duration, const ::TranslatableString& title, const MessageTable& columns,
+                        int flags = pdlgDefaultFlags, const ::TranslatableString& sRemainingLabelText = {});
 
     // Oh no, there is an inherited nullary "Update" in wxDialog!
     // Choose another name then...

@@ -10,7 +10,7 @@
 
 #include <wx/grid.h>
 
-const TranslatableString wxDirDialogWrapper::DefaultDialogPrompt = XO("Select a directory");
+const ::TranslatableString wxDirDialogWrapper::DefaultDialogPrompt = XO("Select a directory");
 
 void wxTabTraversalWrapperCharHook(wxKeyEvent& event)
 {
@@ -43,19 +43,19 @@ void wxTabTraversalWrapperCharHook(wxKeyEvent& event)
     event.Skip();
 }
 
-void wxPanelWrapper::SetLabel(const TranslatableString& label)
+void wxPanelWrapper::SetLabel(const ::TranslatableString& label)
 {
     wxPanel::SetLabel(label.Translation());
 }
 
-void wxPanelWrapper::SetName(const TranslatableString& name)
+void wxPanelWrapper::SetName(const ::TranslatableString& name)
 {
     wxPanel::SetName(name.Translation());
 }
 
-void wxPanelWrapper::SetToolTip(const TranslatableString& toolTip)
+void wxPanelWrapper::SetToolTip(const ::TranslatableString& toolTip)
 {
-    wxPanel::SetToolTip(toolTip.Stripped().Translation());
+    wxPanel::SetToolTip(toolTip.stripped().Translation());
 }
 
 void wxPanelWrapper::SetName()
@@ -63,17 +63,17 @@ void wxPanelWrapper::SetName()
     wxPanel::SetName(GetLabel());
 }
 
-void wxDialogWrapper::SetTitle(const TranslatableString& title)
+void wxDialogWrapper::SetTitle(const ::TranslatableString& title)
 {
     wxDialog::SetTitle(title.Translation());
 }
 
-void wxDialogWrapper::SetLabel(const TranslatableString& label)
+void wxDialogWrapper::SetLabel(const ::TranslatableString& label)
 {
     wxDialog::SetLabel(label.Translation());
 }
 
-void wxDialogWrapper::SetName(const TranslatableString& name)
+void wxDialogWrapper::SetName(const ::TranslatableString& name)
 {
     wxDialog::SetName(name.Translation());
 }

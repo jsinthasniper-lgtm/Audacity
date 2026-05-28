@@ -32,22 +32,22 @@ public:
     //! Handler to be called, when the Link is activated
     using LinkClickedHandler = std::function<void ()>;
 
-    /*! @brief Create AccessibleLinksFormatter using a TranslatableString.
+    /*! @brief Create AccessibleLinksFormatter using a ::TranslatableString.
      *
-     * TranslatableString may have the formatting options attached.
-     * TranslatableString copy will be stored, so formatting options that are appended
+     * ::TranslatableString may have the formatting options attached.
+     * ::TranslatableString copy will be stored, so formatting options that are appended
      * after AccessibleLinksFormatter is created won't have any effect on the
      * AccessibleLinksFormatter instance.
      */
-    explicit AccessibleLinksFormatter(TranslatableString message);
+    explicit AccessibleLinksFormatter(::TranslatableString message);
 
     //! Replace placeholder with a link, that will open URL in default browser.
     AccessibleLinksFormatter& FormatLink(
-        wxString placeholder, TranslatableString value, std::string targetURL);
+        wxString placeholder, ::TranslatableString value, std::string targetURL);
 
     //! Replace placeholder with a link, that will call a callback provided.
     AccessibleLinksFormatter& FormatLink(
-        wxString placeholder, TranslatableString value, LinkClickedHandler handler);
+        wxString placeholder, ::TranslatableString value, LinkClickedHandler handler);
 
     //! Generate the UI.
     void Populate(ShuttleGui& S) const;
@@ -55,7 +55,7 @@ private:
     struct FormatArgument final
     {
         wxString Placeholder;
-        TranslatableString Value;
+        ::TranslatableString Value;
 
         LinkClickedHandler Handler;
         std::string TargetURL;
@@ -73,6 +73,6 @@ private:
     std::vector<ProcessedArgument>
     ProcessArguments(wxString translatedMessage) const;
 
-    TranslatableString mMessage;
+    ::TranslatableString mMessage;
     std::vector<FormatArgument> mFormatArguments;
 };

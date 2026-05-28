@@ -47,14 +47,14 @@ public:
         return wxACC_OK;
     }
 
-    void SetName(TranslatableString name)
+    void SetName(::TranslatableString name)
     {
         mName = std::move(name);
     }
 
 private:
     SpinControl* mOwner;
-    TranslatableString mName;
+    ::TranslatableString mName;
 };
 #endif
 
@@ -63,7 +63,7 @@ SpinControl::SpinControl(
     double min /*= 0.0f*/, double max /*= 100.0*/, double step /*= 1.0*/,
     bool allowFractional /*= false*/, const wxPoint& pos /*= wxDefaultPosition*/,
     const wxSize& size /*= wxDefaultSize*/,
-    const TranslatableString& name /*= {}*/)
+    const ::TranslatableString& name /*= {}*/)
     : wxControl(parent, winid, pos, size, wxBORDER_NONE)
     , mStep(step)
     , mFractionalAllowed(allowFractional)
@@ -140,7 +140,7 @@ bool SpinControl::GetFractionalAllowed()
     return mFractionalAllowed;
 }
 
-void SpinControl::SetName(const TranslatableString& name)
+void SpinControl::SetName(const ::TranslatableString& name)
 {
 #if wxUSE_ACCESSIBILITY
     if (mWindowAccessible == nullptr) {

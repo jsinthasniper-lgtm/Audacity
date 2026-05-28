@@ -302,7 +302,7 @@ MessageBoxTarget::~MessageBoxTarget() = default;
 void MessageBoxTarget::Update(const wxString& message)
 {
     // Should these messages be localized?
-    BasicUI::ShowMessageBox(Verbatim(message));
+    BasicUI::ShowMessageBox(TranslatableString::untranslatable(message));
 }
 
 ResponseTarget::~ResponseTarget() = default;

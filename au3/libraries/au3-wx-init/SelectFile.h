@@ -24,7 +24,7 @@ using FileTypes = std::vector< FileNames::FileType >;
 
 WX_INIT_API FilePath
 SelectFile(FileNames::Operation op,   // op matters only when default_path is empty
-           const TranslatableString& message, const FilePath& default_path, const FilePath& default_filename,
+           const ::TranslatableString& message, const FilePath& default_path, const FilePath& default_filename,
            const FileExtension& default_extension, const FileTypes& fileTypes, int flags, wxWindow* parent);
 
 /** \brief Protect against Unicode to multi-byte conversion failures

@@ -24,8 +24,8 @@ EVT_CLOSE(AudacityDontAskAgainMessageDialog::OnClose)
 END_EVENT_TABLE()
 
 AudacityDontAskAgainMessageDialog::AudacityDontAskAgainMessageDialog(
-    wxWindow* parent, const TranslatableString& caption,
-    const TranslatableString& message)
+    wxWindow* parent, const ::TranslatableString& caption,
+    const ::TranslatableString& message)
     : wxDialogWrapper(
         parent, wxID_ANY, caption, wxDefaultPosition, wxDefaultSize, style)
 {

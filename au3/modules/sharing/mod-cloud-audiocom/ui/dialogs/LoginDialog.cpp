@@ -32,7 +32,7 @@ auto DialogNameForMode(LoginDialog::Mode mode)
            : XO("Sign in to cloud");
 }
 
-AButton* MakeLoginButton(wxWindow* parent, wxWindowID id, int imageId, const TranslatableString& label)
+AButton* MakeLoginButton(wxWindow* parent, wxWindowID id, int imageId, const ::TranslatableString& label)
 {
     const auto button = safenew AButton(parent, id);
     button->SetButtonType(AButton::FrameTextHButton);

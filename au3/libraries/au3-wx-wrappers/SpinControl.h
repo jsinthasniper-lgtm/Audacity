@@ -34,7 +34,7 @@ public:
     SpinControl(
         wxWindow* parent, wxWindowID winid = wxID_ANY, ValueType value = 0.0, ValueType min = 0.0f, ValueType max = 100.0,
         ValueType step = 1.0, bool allowFractional = false, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize,
-        const TranslatableString& name = {});
+        const ::TranslatableString& name = {});
 
     void SetValue(double value);
     double GetValue() const;
@@ -51,7 +51,7 @@ public:
     void SetFractionalAllowed(bool allow);
     bool GetFractionalAllowed();
 
-    void SetName(const TranslatableString& name);
+    void SetName(const ::TranslatableString& name);
 
 private:
     void UpdatePrefs() override;

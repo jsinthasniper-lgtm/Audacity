@@ -126,7 +126,7 @@ public:
         mResult = result;
     }
 
-    void SetStatusString(const TranslatableString& str) override
+    void SetStatusString(const ::TranslatableString& str) override
     {
     }
 
@@ -467,7 +467,7 @@ void ShareAudioDialog::HandleUploadFailed(const UploadFailedPayload& payload)
 {
     EndModal(wxID_ABORT);
 
-    TranslatableString message;
+    ::TranslatableString message;
 
     if (!payload.message.empty()) {
         auto details = payload.message;
@@ -624,7 +624,7 @@ void ShareAudioDialog::InitialStatePanel::PopulateInitialStatePanel(
                         L"%s", XO("audio.com"), "https://audio.com");
 
                     privacyPolicy.FormatLink(
-                        L"%%", TranslatableString {},
+                        L"%%", ::TranslatableString {},
                         AccessibleLinksFormatter::LinkClickedHandler {});
 
                     privacyPolicy.Populate(s);

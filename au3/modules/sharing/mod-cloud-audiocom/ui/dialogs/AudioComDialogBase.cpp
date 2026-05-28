@@ -166,7 +166,7 @@ AudioComDialogBase::AudioComDialogBase(
     });
 }
 
-void AudioComDialogBase::AddTitle(const TranslatableString& title)
+void AudioComDialogBase::AddTitle(const ::TranslatableString& title)
 {
     auto font = GetFont().Bold();
 
@@ -180,7 +180,7 @@ void AudioComDialogBase::AddTitle(const TranslatableString& title)
     mDialogSizer->Add(statText, wxSizerFlags {}.Border(wxLEFT | wxRIGHT, 16));
 }
 
-void AudioComDialogBase::AddParagraph(const TranslatableString& paragraph)
+void AudioComDialogBase::AddParagraph(const ::TranslatableString& paragraph)
 {
     auto statText
         =safenew wxStaticText { this, wxID_ANY, paragraph.Translation() };
@@ -192,7 +192,7 @@ void AudioComDialogBase::AddParagraph(const TranslatableString& paragraph)
 }
 
 void AudioComDialogBase::AddButton(
-    DialogButtonIdentifier identifier, const TranslatableString& text, int type)
+    DialogButtonIdentifier identifier, const ::TranslatableString& text, int type)
 {
     auto button = safenew wxButton { this, wxID_ANY, text.Translation() };
 
@@ -211,7 +211,7 @@ void AudioComDialogBase::AddButton(
     }
 }
 
-void AudioComDialogBase::SetDialogTitle(const TranslatableString& dialog)
+void AudioComDialogBase::SetDialogTitle(const ::TranslatableString& dialog)
 {
     SetTitle(dialog);
 }
