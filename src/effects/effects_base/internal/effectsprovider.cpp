@@ -2,6 +2,7 @@
 * Audacity: A Digital Audio Editor
 */
 #include "effectsprovider.h"
+#include "effectsbridge.h"
 #include "effectsutils.h"
 
 #include "au3-basic-ui/BasicUI.h"
@@ -114,7 +115,7 @@ EffectsProvider::NewPluginsRegistered EffectsProvider::doScanPlugins(
         auto it = thirdPartyPluginPaths.begin();
         while (it != thirdPartyPluginPaths.end()) {
             const auto& reader = pathToMetaReader.at(*it);
-            const muse::RetVal<muse::audio::AudioResourceMetaList> ret = reader->readMeta(*it);
+            const muse::RetVal<muse::audioplugins::PluginMetaList> ret = reader->readMeta(*it);
             IF_ASSERT_FAILED(ret.ret) {
                 it = thirdPartyPluginPaths.erase(it);
                 continue;
@@ -143,8 +144,8 @@ EffectsProvider::NewPluginsRegistered EffectsProvider::doScanPlugins(
         const auto& reader = pathToMetaReader.at(*it);
         const auto metaType = reader->metaType();
 
-        using namespace muse::audio;
-        const auto isAudacityPlugin = metaType == AudioResourceType::NyquistPlugin || metaType == AudioResourceType::NativeEffect;
+        const EffectFamily family = fromWireString(metaType);
+        const bool isAudacityPlugin = family == EffectFamily::Nyquist || family == EffectFamily::Builtin;
         if (isAudacityPlugin) {
             audacityPluginPaths.push_back(*it);
             it = thirdPartyPluginPaths.erase(it);
@@ -153,14 +154,28 @@ EffectsProvider::NewPluginsRegistered EffectsProvider::doScanPlugins(
         }
     }
 
-    registerAudioPluginsScenario.unregisterRemovedPlugins(scanResult.missingPluginIds);
+    // Mark missing/rediscovered without deleting cache entries — the framework
+    // wants to preserve the meta so the user can still see "the plugin I had
+    // is gone". Mirrors RegisterAudioPluginsScenario::updatePluginsRegistry()
+    // which MuseScore uses for the same purpose.
+    knownPluginsRegister()->setPluginsState(scanResult.missingPluginIds,
+                                            muse::audioplugins::AudioPluginState::Missing);
+    knownPluginsRegister()->setPluginsState(scanResult.rediscoveredPluginIds,
+                                            muse::audioplugins::AudioPluginState::Validated);
 
     for (const io::path_t& path : audacityPluginPaths) {
         registerAudioPluginsScenario.registerPlugin(path);
     }
 
-    if (!thirdPartyPluginPaths.empty() && (doScanThirdPartyPlugins == nullptr || doScanThirdPartyPlugins())) {
-        registerAudioPluginsScenario.registerNewPlugins(thirdPartyPluginPaths);
+    if (!thirdPartyPluginPaths.empty()) {
+        // Skip ("validate later") still records the plugins as Discovered so
+        // scanPlugins() can re-offer them on the next launch. Validate runs
+        // the full out-of-process scan.
+        const bool validate = (doScanThirdPartyPlugins == nullptr || doScanThirdPartyPlugins());
+        const muse::Ret ret = registerAudioPluginsScenario.registerNewPlugins(thirdPartyPluginPaths, validate);
+        if (!ret) {
+            LOGE() << "Failed to register new plugins: " << ret.toString();
+        }
     }
 
     reloadEffects();
@@ -179,7 +194,7 @@ void EffectsProvider::reloadEffects()
     const auto knownPlugins = knownPluginsRegister()->pluginInfoList();
     std::transform(knownPlugins.begin(), knownPlugins.end(), std::back_inserter(m_effects),
                    [](const muse::audioplugins::AudioPluginInfo& info) {
-        return utils::museToAuEffectMeta(info.path, info.meta, info.enabled);
+        return utils::museToAuEffectMeta(info.path, info.meta, info.state);
     });
 
     m_effectsChanged.notify();
@@ -306,20 +321,23 @@ void EffectsProvider::doSave(EffectFilter removeFromConfig)
         }
 
         muse::audioplugins::AudioPluginInfo info;
-        info.type = muse::audioplugins::AudioPluginType::Fx;
         info.meta = utils::auToMuseEffectMeta(meta);
         info.path = meta.path;
-        info.enabled = meta.isLoadable;
+        info.state = meta.state;
 
         newPlugins.push_back(std::move(info));
     }
 
     const auto filePath = audioPluginsConfiguration()->knownAudioPluginsFilePath();
     if (fileSystem()->exists(filePath)) {
-        // Remove the file and reload the register.
+        // Remove the cache so the register starts clean.
         fileSystem()->remove(filePath);
-        knownPluginsRegister()->load();
     }
+    // Always (re)load: on first launch the cache may not exist yet, but the
+    // register still needs to be in the loaded state for registerPlugins
+    // (it asserts m_loaded). load() handles the no-file case by initializing
+    // an empty register.
+    knownPluginsRegister()->load();
 
     knownPluginsRegister()->registerPlugins(newPlugins);
 }
