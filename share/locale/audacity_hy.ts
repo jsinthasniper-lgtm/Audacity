@@ -98,7 +98,7 @@
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="64"/>
         <source>&amp;About Audacity…</source>
-        <translation type="unfinished"/>
+        <translation>Audacity-ի &amp;Մասին...</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="117"/>
@@ -223,7 +223,7 @@
         <location filename="../../src/au3cloud/internal/clouduiactions.cpp" line="15"/>
         <location filename="../../src/au3cloud/internal/clouduiactions.cpp" line="16"/>
         <source>View project on audio.com</source>
-        <translation type="unfinished"/>
+        <translation>Դիտել նախագիծը audio.com-ում</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/clouduiactions.cpp" line="21"/>
@@ -484,12 +484,12 @@
     <message>
         <location filename="../../src/playback/internal/playbackuiactions.cpp" line="217"/>
         <source>Pan automatically</source>
-        <translation type="unfinished"/>
+        <translation>Ավտոմատ կերպով տեղաշարժել</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackuiactions.cpp" line="218"/>
         <source>Pan automatically during playback</source>
-        <translation type="unfinished"/>
+        <translation>Ավտոմատ կերպով տեղաշարժել նվագարկման ընթացքում</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="23"/>
@@ -738,7 +738,7 @@
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="50"/>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="51"/>
         <source>Zoom default</source>
-        <translation type="unfinished"/>
+        <translation>Լռելյայն խոշորացում</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="56"/>
@@ -930,23 +930,23 @@
         <location filename="../../src/project/internal/projectuiactions.cpp" line="47"/>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="48"/>
         <source>Import…</source>
-        <translation type="unfinished"/>
+        <translation>Ներմուծել...</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="71"/>
         <source>&amp;Export audio…</source>
-        <translation type="unfinished"/>
+        <translation>&amp;Արտածել աուդիոն․․․</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="72"/>
         <source>Export audio…</source>
-        <translation type="unfinished"/>
+        <translation>Արտածել աուդիոն․․․</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="384"/>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="385"/>
         <source>Keep tracks synchronized</source>
-        <translation type="unfinished"/>
+        <translation>Պահպանեք թրեքները սինքրոնացված</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectuiactions.cpp" line="438"/>
@@ -1260,25 +1260,25 @@
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="201"/>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="202"/>
         <source>Extend selection left</source>
-        <translation type="unfinished"/>
+        <translation>Ընդլայնել ընտրությունը ձախ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="207"/>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="208"/>
         <source>Extend selection right</source>
-        <translation type="unfinished"/>
+        <translation>Ընդլայնել ընտրությունը աջ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="213"/>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="214"/>
         <source>Contract selection from left</source>
-        <translation type="unfinished"/>
+        <translation>Պայմանագրի ընտրություն ձախից</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="219"/>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="220"/>
         <source>Contract selection from right</source>
-        <translation type="unfinished"/>
+        <translation>Պայմանագրի ընտրություն աջից</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneuiactions.cpp" line="225"/>
@@ -1370,12 +1370,12 @@
     <message>
         <location filename="../../src/record/internal/recorduiactions.cpp" line="71"/>
         <source>Lead-in Recording</source>
-        <translation type="unfinished"/>
+        <translation>Նախնական ձայնագրություն</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recorduiactions.cpp" line="72"/>
         <source>Start lead-in recording</source>
-        <translation type="unfinished"/>
+        <translation>Սկսել նախնական ձայնագրությունը</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/internal/spectrogramuiactions.cpp" line="18"/>
@@ -1417,13 +1417,13 @@
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="100"/>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="101"/>
         <source>Delete and leave gap</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և թողնել բացատ</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="107"/>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="108"/>
         <source>Delete and close gap (per clip)</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը (յուր․ հոլովակի համար)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="114"/>
@@ -1551,13 +1551,13 @@
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="453"/>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="454"/>
         <source>Above item</source>
-        <translation type="unfinished"/>
+        <translation>Վերևի տարրը</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="459"/>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="460"/>
         <source>Below item</source>
-        <translation type="unfinished"/>
+        <translation>Ներքևի տարրը</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackedituiactions.cpp" line="248"/>
@@ -1907,7 +1907,9 @@
         <source>This action will reset all your app preferences and custom UI configurations. It also deletes your custom workspaces and shortcuts. You will also need to scan all third party plugins again.
 
 This action will not delete any of your projects.</source>
-        <translation type="unfinished"/>
+        <translation>Այս գործողությունը կվերակայի ձեր բոլոր հավելվածի կարգավորումները և օգտատիրոջ ինտերֆեյսի կարգավորումները։ Այն նաև կջնջի ձեր աշխատատարածքները և կարճ հղումները։ Դուք նաև պետք է կրկին սկանավորեք բոլոր երրորդ կողմի հավելվածները։
+
+Այս գործողությունը չի ջնջի ձեր նախագծերից որևէ մեկը։</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="337"/>
@@ -1982,7 +1984,7 @@ This action will not delete any of your projects.</source>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="69"/>
         <source>Audio plugin scan</source>
-        <translation type="unfinished"/>
+        <translation>Աուդիո պլագինի սկանավորում</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/startupscenario.cpp" line="282"/>
@@ -2018,7 +2020,7 @@ This action will not delete any of your projects.</source>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/mainwindowtitleprovider.cpp" line="111"/>
         <source>%1 %2- Audacity 4</source>
-        <translation type="unfinished"/>
+        <translation>%1 %2- Audacity 4</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/Main.wasm.qml" line="36"/>
@@ -2084,7 +2086,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="28"/>
         <source>Audacity the free, open source, cross-platform software for recording and editing sounds.</source>
-        <translation type="unfinished"/>
+        <translation>Audacity անվճար, բաց կոդով, տարբեր հարթակների համար նախատեսված հավելված՝ ձայնագրելու և խմբագրելու համար։</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="109"/>
@@ -2094,27 +2096,27 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="197"/>
         <source>Audacity website: %1</source>
-        <translation type="unfinished"/>
+        <translation>Audacity-ի վեբ կայք՝ %1</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="207"/>
         <source>&lt;b&gt;Audacity®&lt;/b&gt; software is copyright © 1999-%1 Audacity Team.</source>
-        <translation type="unfinished"/>
+        <translation>&lt;b&gt;Audacity®&lt;/b&gt; հավելվածի հեղինակային իրավունքը պատկանում է © 1999-%1 Audacity Team-ին։</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="212"/>
         <source>The name &lt;b&gt;Audacity&lt;/b&gt; is a registered trademark.</source>
-        <translation type="unfinished"/>
+        <translation>&lt;b&gt;Audacity&lt;/b&gt; անունը գրանցված ապրանքանիշ է։</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogPrivacyTab.qml" line="27"/>
         <source>Privacy</source>
-        <translation type="unfinished"/>
+        <translation>Գաղտնիություն</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogPrivacyTab.qml" line="28"/>
         <source>App update checking and error reporting require network access. These features are optional.&lt;br&gt;See our %1 for more info.</source>
-        <translation type="unfinished"/>
+        <translation>Հավելվածի թարմացումների ստուգման և սխալների մասին հաղորդելու համար անհրաժեշտ է ակտիվ ինտերնետ կապ: Այն կամավոր են:&lt;br&gt;Ավելի շատ տեղեկությունների համար տե՛ս մեր %1-ը։</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogPrivacyTab.qml" line="54"/>
@@ -2696,7 +2698,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="711"/>
         <source>Test&amp;flow</source>
-        <translation type="unfinished"/>
+        <translation>Փորձարկման &amp;հոսք</translation>
     </message>
 </context>
 <context>
@@ -2729,7 +2731,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="469"/>
         <source>Test&amp;flow</source>
-        <translation type="unfinished"/>
+        <translation>Փորձարկման &amp;հոսք</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="474"/>
@@ -3047,12 +3049,12 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutomaticUpdateSection.qml" line="44"/>
         <source>Check to see if a new version of Audacity is available</source>
-        <translation type="unfinished"/>
+        <translation>Ստուգեք, թե արդյոք Audacity-ի նոր տարբերակը հասանելի է</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutomaticUpdateSection.qml" line="60"/>
         <source>Update checking requires network access. In order to protect your privacy, Audacity does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
-        <translation type="unfinished"/>
+        <translation>Թարմացումների ստուգումը պահանջում է ցանցային հասանելիություն: Ձեր գաղտնիությունը պաշտպանելու համար Audacity-ն չի պահում որևէ անձնական տեղեկություն: Լրացուցիչ տեղեկությունների համար տե՛ս մեր &lt;a href=&quot;%1&quot;&gt;գաղտնիության քաղաքականությունը&lt;/a&gt;:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="32"/>
@@ -3062,7 +3064,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="51"/>
         <source>Auto save every</source>
-        <translation type="unfinished"/>
+        <translation>Ավտոմատ պահպանել յուր․</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CharsetsSection.qml" line="31"/>
@@ -3139,12 +3141,12 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiDevicesSection.qml" line="49"/>
         <source>MIDI input</source>
-        <translation type="unfinished"/>
+        <translation>MIDI մուտք</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiDevicesSection.qml" line="65"/>
         <source>MIDI output</source>
-        <translation type="unfinished"/>
+        <translation>MIDI ելք</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiSection.qml" line="41"/>
@@ -3319,32 +3321,32 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UsageInfoSection.qml" line="25"/>
         <source>Send anonymous usage info</source>
-        <translation type="unfinished"/>
+        <translation>Ուղարկել անանուն օգտագործման տեղեկություններ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UsageInfoSection.qml" line="39"/>
         <source>To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This ID does not contain any personally identifiable information. Want to know more? Check out our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
-        <translation type="unfinished"/>
+        <translation>Որպեսզի հասկանանք, թե որքան հաճախ են մարդիկ օգտագործում Audacity-ն, մենք յուրաքանչյուր տեղադրման համար ստեղծում ենք պատահական ID (UUID): Սա թույլ է տալիս մեզ բարելավել գործառույթները և պլանավորել ապագա թարմացումները: Այս ID-ն չի պարունակում որևէ անձնական տեղեկատվություն: Ցանկանո՞ւմ եք ավելին իմանալ։ Ծանոթացեք մեր &lt;a href=&quot;%1&quot;&gt;գաղտնիության քաղաքականությանը&lt;/a&gt;։</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="14"/>
         <source>Zoom toggle (magnifying glass)</source>
-        <translation type="unfinished"/>
+        <translation>Խոշորացման անջատիչ (խոշորացույց)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="26"/>
         <source>A special tool in the top bar that toggles between two different zoom states.</source>
-        <translation type="unfinished"/>
+        <translation>Վերին վահանակում գտնվող հատուկ գործիք, որը կարող է անցնել երկու տարբեր խոշորացման վիճակների միջև։</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="34"/>
         <source>Zoom state 1:</source>
-        <translation type="unfinished"/>
+        <translation>Խոշորացման վիճակ 1՝</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="55"/>
         <source>Zoom state 2:</source>
-        <translation type="unfinished"/>
+        <translation>Խոշորացման վիճակ 2՝</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="246"/>
@@ -3569,22 +3571,22 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="26"/>
         <source>Paste and overlap</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և համընկնել</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="28"/>
         <source>Paste and make room on this track</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և տեղ ազատել այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="30"/>
         <source>Paste and make room on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և տեղ ազատել բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="35"/>
         <source>Paste and…</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և․․․</translation>
     </message>
 </context>
 <context>
@@ -3597,27 +3599,27 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="48"/>
         <source>Cut and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="50"/>
         <source>Cut and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="55"/>
         <source>Delete and leave gap</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և թողնել բացատ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="57"/>
         <source>Delete and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="59"/>
         <source>Delete and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="64"/>
@@ -3632,12 +3634,12 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="72"/>
         <source>Cut and…</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և․․․</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="73"/>
         <source>Delete and…</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և․․․</translation>
     </message>
 </context>
 <context>
@@ -3715,7 +3717,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="283"/>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="584"/>
         <source>Service destroyed</source>
-        <translation type="unfinished"/>
+        <translation>Ծառայությունը խափանվել է</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="288"/>
@@ -3725,7 +3727,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="452"/>
         <source>Invalid audio ID</source>
-        <translation type="unfinished"/>
+        <translation>Անվավեր աուդիոյի ID</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="514"/>
@@ -3781,7 +3783,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1162"/>
         <source>Downloading audio from cloud…</source>
-        <translation type="unfinished"/>
+        <translation>Աուդիոյի ներբեռնում ամպից․․․</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="599"/>
@@ -3793,7 +3795,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="808"/>
         <source>Open audio from cloud</source>
-        <translation type="unfinished"/>
+        <translation>Բացել աուդիոն ամպից</translation>
     </message>
 </context>
 <context>
@@ -3842,7 +3844,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="13"/>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="48"/>
         <source>Save preset</source>
-        <translation type="unfinished"/>
+        <translation>Պահպանել նախադրվածը</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="44"/>
@@ -3852,7 +3854,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/NyquistPromptView.qml" line="63"/>
         <source>Enter Nyquist command:</source>
-        <translation type="unfinished"/>
+        <translation>Մուտքագրել Nyquist հրամանը՝</translation>
     </message>
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/NyquistPromptView.qml" line="69"/>
@@ -3996,7 +3998,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="89"/>
         <source>Delete preset</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել նախադրվածը</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="90"/>
@@ -4011,12 +4013,12 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="117"/>
         <source>Import effect parameters</source>
-        <translation type="unfinished"/>
+        <translation>Ներմուծել էֆեկտի պարամետրերը</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="148"/>
         <source>Export effect parameters</source>
-        <translation type="unfinished"/>
+        <translation>Արտածել էֆեկտի պարամետրերը</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="133"/>
@@ -4072,7 +4074,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/effects/effects_base/view/generatedeffectviewermodel.cpp" line="54"/>
         <source>Unknown effect</source>
-        <translation type="unfinished"/>
+        <translation>Անհայտ էֆեկտ</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/view/generatedeffectviewermodel.cpp" line="70"/>
@@ -4116,7 +4118,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
         <location filename="../../src/effects/nyquist/nyquistprompt/nyquistpromptviewmodel.cpp" line="163"/>
         <location filename="../../src/effects/nyquist/nyquistprompt/nyquistpromptviewmodel.cpp" line="168"/>
         <source>Nyquist debug output</source>
-        <translation type="unfinished"/>
+        <translation>Nyquist վրիպազերծման արդյունք</translation>
     </message>
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/nyquistpromptviewmodel.cpp" line="169"/>
@@ -4569,12 +4571,12 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="62"/>
         <source>Stretch factor</source>
-        <translation type="unfinished"/>
+        <translation>Ձգման գործակի՝</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="87"/>
         <source>Time resolution</source>
-        <translation type="unfinished"/>
+        <translation>Ժամանակի լուծաչափ</translation>
     </message>
 </context>
 <context>
@@ -4961,7 +4963,7 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="554"/>
         <source>Effective bit rate may vary</source>
-        <translation type="unfinished"/>
+        <translation>Արդյունավետ բիթային արագությունը կարող է տարբերվել</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="564"/>
@@ -5070,7 +5072,10 @@ ArsenTech - https://github.com/ArsenTech՝ թարմացում և սպասարկ�
 Some codecs may only accept specific values (128k, 192k, 256k, etc.)
 0 - automatic
 192000 - recommended</source>
-        <translation type="unfinished"/>
+        <translation>Բիթային արագություն (բիթեր/վայրկյան) - ազդում է արդյունքում ստացված ֆայլի չափի և որակի վրա
+Որոշ կոդեկներ կարող են ընդունել միայն որոշակի արժեքներ (128 հզր, 192 հզր, 256 հզր և այլն)
+0 - ավտոմատ
+Խորհուրդ է տրվում - 192000</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="208"/>
@@ -5452,17 +5457,17 @@ Master effects will be turned back on after export.</source>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="134"/>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="168"/>
         <source>Loop tempo detected at %1 BPM. What would you like to do?</source>
-        <translation type="unfinished"/>
+        <translation>Ցիկլային տեմպը հայտնաբերվել է %1 BPM-ում։ Ի՞նչ եք ուզում անել։</translation>
     </message>
     <message>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="138"/>
         <source>Match project tempo to loop</source>
-        <translation type="unfinished"/>
+        <translation>Համապատասխանեցնել նախագծի տեմպը ցիկլին</translation>
     </message>
     <message>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="139"/>
         <source>Match loop to project tempo</source>
-        <translation type="unfinished"/>
+        <translation>Համապատասխանեցնել ցիկլը՝ տեմպը պրոյեկտելու համար</translation>
     </message>
     <message>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="140"/>
@@ -5474,12 +5479,12 @@ Master effects will be turned back on after export.</source>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="144"/>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="177"/>
         <source>Loop Tempo Detected</source>
-        <translation type="unfinished"/>
+        <translation>Ցիկլային տեմպը հայտնաբերվել է։</translation>
     </message>
     <message>
         <location filename="../../src/importexport/import/internal/au3/tempodetection.cpp" line="172"/>
         <source>Stretch loop to project tempo</source>
-        <translation type="unfinished"/>
+        <translation>Ձգել ցիկլը՝ տեմպը պրոյեկտելու համար</translation>
     </message>
 </context>
 <context>
@@ -5510,42 +5515,42 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="29"/>
         <source>Cut and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը այս թրեքի համար</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="31"/>
         <source>Cut and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="36"/>
         <source>Paste and overlap</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և համընկնել</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="38"/>
         <source>Paste and make room on this track</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և տեղ ազատել այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="40"/>
         <source>Paste and make room on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և տեղ ազատել բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="45"/>
         <source>Delete and leave gap</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և թողնել բացատ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="47"/>
         <source>Delete and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="49"/>
         <source>Delete and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="53"/>
@@ -5555,17 +5560,17 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="59"/>
         <source>Cut and…</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և․․․</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="60"/>
         <source>Paste and…</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և․․․</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="61"/>
         <source>Delete and…</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և․․․</translation>
     </message>
 </context>
 <context>
@@ -5691,37 +5696,37 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="28"/>
         <source>Cut and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը այս թրեքի համար</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="30"/>
         <source>Cut and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="35"/>
         <source>Delete and leave gap</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և թողնել բացատ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="37"/>
         <source>Delete and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="47"/>
         <source>Cut and…</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և․․․</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="48"/>
         <source>Delete and…</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և․․․</translation>
     </message>
 </context>
 <context>
@@ -6115,12 +6120,12 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="93"/>
         <source>Custom sample rate</source>
-        <translation type="unfinished"/>
+        <translation>Օգտատիրոջ ընտրած նմուշ․ հաճախականութ․</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="116"/>
         <source>Default sample rates and formats apply to newly created tracks only. Recording into existing tracks will use the track’s sample rate and format instead.</source>
-        <translation type="unfinished"/>
+        <translation>Լռելյայն նմուշառման հաճախականությունները և ձևաչափերը կիրառվում են միայն նոր ստեղծված թրեքների համար: Գոյություն ունեցող թրեքների ձայնագրման ժամանակ կօգտագործվեն թրեքի նմուշառման հաճախականությունը և ձևաչափը:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoloButtonSection.qml" line="15"/>
@@ -6165,7 +6170,7 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>High-contrast theme</source>
-        <translation type="unfinished"/>
+        <translation>Բարձր կոնտրաստով ոճեր</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
@@ -6195,17 +6200,17 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="50"/>
         <source>Text and icons</source>
-        <translation type="unfinished"/>
+        <translation>Տեքստ և պատկերակներ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="51"/>
         <source>Disabled text</source>
-        <translation type="unfinished"/>
+        <translation>Անջատված տեքստ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="52"/>
         <source>Border color</source>
-        <translation type="unfinished"/>
+        <translation>Եզրագծի գույն</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="31"/>
@@ -6216,12 +6221,12 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="44"/>
         <source>Font face</source>
-        <translation type="unfinished"/>
+        <translation>Տառատեսակ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="59"/>
         <source>Body text size</source>
-        <translation type="unfinished"/>
+        <translation>Տեքստի չափ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/PreferencesDialog.qml" line="31"/>
@@ -6371,37 +6376,37 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="14"/>
         <source>Recording lead-in time</source>
-        <translation type="unfinished"/>
+        <translation>Ձայնագրման նախնական ժամանակը</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="22"/>
         <source>Lead-in time before recording starts</source>
-        <translation type="unfinished"/>
+        <translation>Ձայնագրման մեկնարկից առաջ նախնական ժամանակը</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="47"/>
         <source>Crossfade</source>
-        <translation type="unfinished"/>
+        <translation>Քրոսֆեյդ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="29"/>
         <source>Music imports</source>
-        <translation type="unfinished"/>
+        <translation>Երաժշտության ներմուծումներ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="45"/>
         <source>Detect tempo in imported files:</source>
-        <translation type="unfinished"/>
+        <translation>Հայտնաբերված տեմպ ներմուծված ֆայլերում՝</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="121"/>
         <source>When Audacity detects music in imported file</source>
-        <translation type="unfinished"/>
+        <translation>Երբ Audacity-ն ներմուծված ֆայլում հայտնաբերի երաժշտություն</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="135"/>
         <source>Ask me each time</source>
-        <translation type="unfinished"/>
+        <translation>Հարցրեք ինձ ամեն անգամ</translation>
     </message>
 </context>
 <context>
@@ -6796,7 +6801,8 @@ Master effects will be turned back on after export.</source>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="500"/>
         <source>All saved changes will now update to the cloud.
 You can manage this file from your updated projects page on audio.com</source>
-        <translation type="unfinished"/>
+        <translation>Բոլոր պահպանված փոփոխությունները այժմ կթարմացվեն ամպում:
+Դուք կարող եք կառավարել այս ֆայլը ձեր վերբեռնված նախագծերի էջից audio.com կայքում:</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="582"/>
@@ -6842,7 +6848,7 @@ You can manage this file from your updated projects page on audio.com</source>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="660"/>
         <source>Do you want to save changes to the project before closing?</source>
-        <translation type="unfinished"/>
+        <translation>Ցանկանո՞ւմ եք պահպանել նախագծի փոփոխությունները փակելուց առաջ։</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="662"/>
@@ -7030,12 +7036,12 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="908"/>
         <source>Time Track not supported</source>
-        <translation type="unfinished"/>
+        <translation>Ժամանակի հետագիծը չի աջակցվում</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="909"/>
         <source>The project contains a time track, which is not yet supported in Audacity 4, and will need to be removed. This does not affect your original Audacity 3 project.</source>
-        <translation type="unfinished"/>
+        <translation>Նախագիծը պարունակում է ժամանակի հետագիծ, որը դեռևս չի աջակցվում Audacity 4-ում և պետք է հեռացվի: Սա չի ազդում ձեր սկզբնական Audacity 3 նախագծի վրա:</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="913"/>
@@ -7235,12 +7241,12 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="50"/>
         <source>Selection start</source>
-        <translation type="unfinished"/>
+        <translation>Ընտրության սկիզբ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="51"/>
         <source>Selection end</source>
-        <translation type="unfinished"/>
+        <translation>Ընտրության ավարտ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="71"/>
@@ -7556,7 +7562,7 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="230"/>
         <source>Video frames (24 fps)</source>
-        <translation type="unfinished"/>
+        <translation>Տեսանյութի կադրեր (24 կադր/վրկ)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="231"/>
@@ -7680,7 +7686,7 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="919"/>
         <source>Recorded audio</source>
-        <translation type="unfinished"/>
+        <translation>Ձայնագրված աուդիո</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcontroller.cpp" line="104"/>
@@ -7692,7 +7698,7 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/record/internal/recordcontroller.cpp" line="154"/>
         <source>Lead-in Recording error</source>
-        <translation type="unfinished"/>
+        <translation>Նախնական ձայնագրության սխալ</translation>
     </message>
     <message>
         <location filename="../../src/record/recorderrors.h" line="35"/>
@@ -7726,7 +7732,7 @@ Error code: %1</source>
     <message>
         <location filename="../../src/record/recorderrors.h" line="48"/>
         <source>Please select a track for lead-in recording.</source>
-        <translation type="unfinished"/>
+        <translation>Խնդրում ենք ընտրել թրեք՝ նախնական ձայնագրության համար</translation>
     </message>
 </context>
 <context>
@@ -7739,67 +7745,67 @@ Error code: %1</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="28"/>
         <source>Cut and close gap</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="30"/>
         <source>Cut and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը այս թրեքի համար</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="32"/>
         <source>Cut and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="37"/>
         <source>Paste and overlap</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և համընկնել</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="39"/>
         <source>Paste and make room on this track</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և տեղ ազատել այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="41"/>
         <source>Paste and make room on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և տեղ ազատել բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="46"/>
         <source>Delete and leave gap</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և թողնել բացատ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="48"/>
         <source>Delete and close gap</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="50"/>
         <source>Delete and close gap on this track</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը այս թրեքի վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="52"/>
         <source>Delete and close gap on all tracks</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և փակել բացը բոլոր թրեքների վրա</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="62"/>
         <source>Cut and…</source>
-        <translation type="unfinished"/>
+        <translation>Կտրել և․․․</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="63"/>
         <source>Paste and…</source>
-        <translation type="unfinished"/>
+        <translation>Տեղադրել և․․․</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="64"/>
         <source>Delete and…</source>
-        <translation type="unfinished"/>
+        <translation>Ջնջել և․․․</translation>
     </message>
 </context>
 <context>
@@ -7986,7 +7992,7 @@ Error code: %1</source>
     <message>
         <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="97"/>
         <source>High boost</source>
-        <translation type="unfinished"/>
+        <translation>Բարձր ուժեղացում</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/view/scalesectionparameterlistmodel.cpp" line="51"/>
@@ -8158,7 +8164,7 @@ Do you wish to continue?</source>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="744"/>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="775"/>
         <source>Select the audio to delete and try again.</source>
-        <translation type="unfinished"/>
+        <translation>Ընտրել աուդիոն` ջնջելու համար, հետո կրկին փորձեք։</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1139"/>
@@ -8213,7 +8219,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="45"/>
         <source>Your delete behavior has been set</source>
-        <translation type="unfinished"/>
+        <translation>Ձեր ջնջման վարքագիծը սահմանված է</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="57"/>
@@ -8233,7 +8239,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="61"/>
         <source>There are also a variety of new shortcuts that let you quickly access different delete behaviors. Go to %2 to learn more.</source>
-        <translation type="unfinished"/>
+        <translation>Կան նաև մի շարք նոր կարճուղիներ, որոնք թույլ են տալիս արագորեն մուտք գործել տարբեր ջնջման վարքագծերի: Ավելին իմանալու համար այցելեք %2:</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorPanel.qml" line="15"/>
